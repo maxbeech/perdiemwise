@@ -8,10 +8,10 @@ import UpgradePanel from "@/components/UpgradePanel";
 import PurchaseTracker from "@/components/PurchaseTracker";
 import TrackFailure from "@/components/TrackFailure";
 import { getAccount } from "@/lib/account";
-import { analyticsUserRef, purchaseFromSession, type PaidPlanId } from "@/lib/analytics-contract";
+import { analyticsIsTest, analyticsUserRef, purchaseFromSession, type PaidPlanId } from "@/lib/analytics-contract";
 import { getStripe } from "@/lib/stripe";
 import CloudTrips from "./CloudTrips";
-import { captureServerError } from "@/lib/observability";
+import { captureServerError, captureServerMessage } from "@/lib/observability";
 
 export const metadata: Metadata = {
   title: "Your account",
@@ -60,6 +60,10 @@ export default async function AccountPage({
   const { user, profile, isPro } = account;
   const renews = fmtDate(profile?.current_period_end ?? null);
   const purchase = checkout === "success" ? await checkPaidSession(sessionId, user.id) : null;
+  // A return from Stripe that could not be confirmed as paid is a stalled purchase: report it, not only the analytics event.
+  if (checkout === "success" && !purchase) {
+    captureServerMessage("purchase_confirmation_failed", { scope: "account-checkout-return", hasSession: Boolean(sessionId) });
+  }
 
   return (
     <Container className="py-14 sm:py-16">
@@ -75,7 +79,7 @@ export default async function AccountPage({
         </div>
 
         {checkout === "success" && (purchase
-          ? <PurchaseTracker purchase={purchase} userRef={await analyticsUserRef(user.id)} />
+          ? <PurchaseTracker purchase={purchase} userRef={await analyticsUserRef(user.id)} isTest={analyticsIsTest(user)} />
           : <TrackFailure reason="payment_unverified" />)}
         {checkout === "success" && isPro && (
           <p className="mt-6 rounded-xl bg-accent-tint px-4 py-3 text-sm text-accent-dark">🎉 Welcome to Pro! Your subscription is active — your trips now sync across devices and expense-report exports are unlocked below.</p>

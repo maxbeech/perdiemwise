@@ -64,7 +64,7 @@ await test("every contract event name is GA-valid and sent from the code", () =>
   const contract = read("lib/analytics-contract.ts");
   const body = contract.slice(contract.indexOf("interface AnalyticsEventMap"), contract.indexOf("export type AnalyticsEventName"));
   const names = [...body.matchAll(/^\s{2}([a-z_]+):/gm)].map((m) => m[1]);
-  assert.equal(names.length, 14);
+  assert.equal(names.length, 26, "contract event count");
   const sources = ["components", "lib", "app"].flatMap((d) => walk(d)).filter((f) => !f.endsWith("analytics-contract.ts")).map(read).join("\n");
   for (const name of names) {
     assert.match(name, /^[a-z][a-z0-9_]{0,39}$/, name);

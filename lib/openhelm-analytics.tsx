@@ -51,7 +51,7 @@
 import { Suspense, useEffect, useRef } from "react";
 import Script from "next/script";
 import { usePathname, useSearchParams } from "next/navigation";
-import { USER_PROPERTY_PLAN, USER_PROPERTY_REF, type AnalyticsPlan } from "./openhelm-analytics-mp";
+import { USER_PROPERTY_PLAN, USER_PROPERTY_REF, USER_PROPERTY_TEST, type AnalyticsPlan } from "./openhelm-analytics-mp";
 
 export { userRefFor, type AnalyticsPlan } from "./openhelm-analytics-mp";
 
@@ -112,10 +112,15 @@ export function track(event: string, params: Record<string, unknown> = {}): bool
  * computed on the server so the raw id never reaches the browser. Respect the
  * product's consent rules: call it only where you'd send events.
  */
-export function identify({ userRef, plan }: { userRef: string; plan: AnalyticsPlan }): boolean {
+export function identify({ userRef, plan, isTest = false }: { userRef?: string | null; plan: AnalyticsPlan; isTest?: boolean }): boolean {
   if (!analyticsEnabled) return false;
   if (typeof window === "undefined") return false;
-  pushCommand("set", "user_properties", { [USER_PROPERTY_REF]: userRef, [USER_PROPERTY_PLAN]: plan });
+  pushCommand("set", "user_properties", {
+    [USER_PROPERTY_REF]: userRef ?? null,
+    [USER_PROPERTY_PLAN]: plan,
+    // Null clears a prior test marker when the browser changes to a real user.
+    [USER_PROPERTY_TEST]: isTest ? "true" : null,
+  });
   return true;
 }
 
