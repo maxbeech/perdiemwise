@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { captureServerError } from "@/lib/observability";
+import { trackEvent } from "@/lib/analytics-events";
+import { captureServerError, captureServerMessage } from "@/lib/observability";
 
 // Opens the Stripe Billing Portal for the signed-in Pro user.
 export default function ManageBillingButton() {
@@ -14,10 +15,13 @@ export default function ManageBillingButton() {
     try {
       const res = await fetch("/api/stripe/portal", { method: "POST" });
       const data = await res.json();
-      if (data.url) { window.location.href = data.url; return; }
+      if (data.url) { trackEvent("billing_portal_opened", {}); window.location.href = data.url; return; }
+      captureServerMessage("billing_portal_failed", { scope: "manage-billing", status: res.status });
+      trackEvent("billing_portal_failed", { reason: `http_${res.status}` });
       setMsg(data.error ?? "Could not open billing.");
     } catch (e) {
       captureServerError(e, { scope: "manage-billing" });
+      trackEvent("billing_portal_failed", { reason: "exception" });
       setMsg("Could not open billing. Please try again.");
     } finally {
       setLoading(false);

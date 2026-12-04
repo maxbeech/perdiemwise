@@ -119,6 +119,27 @@ Supabase (database, auth) and Stripe stay where they are. Point the Stripe webho
 - `lib/openhelm-mail.ts` and `lib/openhelm-analytics-mp.ts` are generated shared clients; their console
   output reaches Sentry as logs, and callers decide whether a failure is an Issue.
 
+## Analytics (journeys)
+- Events are typed in `lib/analytics-contract.ts` (`AnalyticsEventMap`) and sent only through
+  `lib/analytics-events.ts`, which sits on the generated shared client `lib/openhelm-analytics.tsx`.
+  The journey map lives in OpenHelm's "User journeys" table; each failure event is also a Sentry capture.
+- Three user properties identify a visitor for the User funnel:
+  `oh_user_ref` (first 16 hex chars of SHA-256 over the internal user id, computed in
+  `/api/analytics/identity`; the raw id and email never leave the server), `oh_plan`
+  (`anonymous`, `free` or `paid`, re-set after a confirmed payment) and `oh_is_test`
+  (`"true"` only when auth app metadata carries `is_test: true`; absent for everyone else).
+- Consent gates those properties and the once-per-browser `free_user` event. `lib/analytics-consent.ts`
+  reads `localStorage["perdiemwise.analytics-consent"] === "granted"`.
+  Open Analytics preferences in the footer to set that choice.
+- The shared `active-return-v1` tracker emits `oh_first_visit` and `oh_active_return` only after consent,
+  and only from a visible, trusted interaction that begins a new session after 30 minutes idle and at least
+  three hours after first visit, within a seven-day cohort window. It sends `oh_cohort_date` and
+  `oh_return_contract`; no timer or GA returning-user flag creates a return.
+- The Perdiemwise GA4 stream at `https://www.perdiemwise.com` has enhanced measurement disabled. The
+  shared client owns explicit page views (`send_page_view: false`), so history, form, search, outbound,
+  scroll, download and video auto events do not duplicate app instrumentation.
+- Test with `npx tsx test/journey-analytics.test.mts`; the pinned hash vector is in `test/analytics.test.mts`.
+
 The Sentry scrubber (`lib/scrub.ts`) redacts secrets of any length, backs up to a clean boundary when it truncates, and fails closed; its regression tests are in `test/scrub-hardening.test.mts`.
 
 ## Roadmap (next)

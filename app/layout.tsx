@@ -7,6 +7,7 @@ import { Button, Container } from "@/components/ui";
 import AuthNav from "@/components/AuthNav";
 import FeedbackButton from "@/components/FeedbackButton";
 import { OpenHelmAnalytics } from "../lib/openhelm-analytics";
+import AnalyticsPreferences from "@/components/AnalyticsPreferences";
 import AnalyticsSession from "@/components/AnalyticsSession";
 
 const display = Fraunces({ subsets: ["latin"], variable: "--font-fraunces", display: "swap", axes: ["opsz"] });
@@ -95,6 +96,7 @@ function Footer() {
                   <li key={href}><Link href={href} className="text-ink-soft transition-colors hover:text-accent">{label}</Link></li>
                 ))}
                 {"extra" in c && <li><FeedbackButton variant="footer" /></li>}
+                {"extra" in c && <li><AnalyticsPreferences /></li>}
               </ul>
             </div>
           ))}

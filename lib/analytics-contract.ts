@@ -1,11 +1,17 @@
-import { userRefFor, type AnalyticsPlan } from "./openhelm-analytics-mp";
+import { USER_PROPERTY_TEST, userRefFor, type AnalyticsPlan } from "./openhelm-analytics-mp";
+export { USER_PROPERTY_TEST };
 
 // The OpenHelm journey contract for PerDiemWise, kept free of React and Next so
 // it can be unit-tested and used from both routes and components. Event names
 // follow GA4's recommended names where one exists.
 
-/** Every custom event the product sends, with the params each one carries. No
- *  personal data: never an email, a raw user id, a city or a trip total. */
+/**
+ * Every custom event the product sends, with the params each one carries. No
+ * personal data: never an email, a raw user id, a city or a trip total.
+ *
+ * `reason` on a failure event is a code, never free text: `http_<status>` for a
+ * rejected response, `exception` for a thrown request or unreadable body.
+ */
 export interface AnalyticsEventMap {
   sign_up: { method: "email_link" };
   login: { method: "email_link" };
@@ -13,6 +19,8 @@ export interface AnalyticsEventMap {
   login_failed: { reason: "rate_limited" | "otp_request" | "link_invalid" };
   calculation_completed: { calculator: CalculatorId };
   calculation_failed: { calculator: CalculatorId };
+  /** First free use per browser: a calculation or a sign-up, whichever came first. */
+  free_user: { source: "calculation" | "sign_up" };
   trip_saved: { kind: string };
   trip_save_failed: { kind: string };
   begin_checkout: { plan: PaidPlanId; interval: string; currency: "USD"; value: number };
@@ -21,12 +29,63 @@ export interface AnalyticsEventMap {
   checkout_cancelled: Record<string, never>;
   purchase: { transaction_id: string; plan: PaidPlanId; currency: string; value: number };
   purchase_confirmation_failed: { reason: "payment_unverified" | "plan_not_active" };
+  oh_first_visit: ActiveReturnEventParams;
+  oh_active_return: ActiveReturnEventParams;
+  billing_portal_opened: Record<string, never>;
+  billing_portal_failed: { reason: string };
+  team_created: Record<string, never>;
+  team_create_failed: { reason: string };
+  team_invite_created: Record<string, never>;
+  team_invite_failed: { reason: string };
+  team_invite_opened: Record<string, never>;
+  team_invite_accepted: Record<string, never>;
+  team_invite_accept_failed: { reason: string };
 }
 
 export type AnalyticsEventName = keyof AnalyticsEventMap;
 export type CalculatorId = "per_diem" | "mileage" | "truck_driver";
 export type PaidPlanId = "pro" | "team";
+export type ActiveReturnEventParams = {
+  oh_cohort_date: string;
+  oh_return_contract: "active-return-v1";
+  oh_return_gap_ms: number;
+  oh_return_window_ms: number;
+};
 
+/** What the browser needs to know about the signed-in visitor, from /api/analytics/identity. */
+export interface AnalyticsIdentity {
+  userRef: string | null;
+  plan?: AnalyticsPlan;
+  isTest?: boolean;
+}
+
+/**
+ * The test-user marker. OpenHelm's test accounts carry `is_test: true` in auth
+ * app metadata; nothing else counts. An email pattern, a domain or a hard-coded
+ * address never does, so a real customer cannot be tagged by what their address
+ * looks like.
+ */
+export function analyticsIsTest(user: { app_metadata?: Record<string, unknown> | null }): boolean {
+  return user.app_metadata?.is_test === true;
+}
+
+/**
+ * The identity the browser may report: a one-way user ref, the plan and the
+ * test marker. Never the user id or the email. Signed-out visitors get no ref
+ * and no plan; the browser reports them as anonymous.
+ */
+export async function analyticsIdentityFor(account: {
+  user: { id: string; app_metadata?: Record<string, unknown> | null };
+  profile?: { plan?: string | null } | null;
+}): Promise<AnalyticsIdentity> {
+  return {
+    userRef: await analyticsUserRef(account.user.id),
+    plan: analyticsPlan(account.profile?.plan),
+    isTest: analyticsIsTest(account.user),
+  };
+}
+
+/**
 /** Query param the auth callback adds so the next page can send sign_up or login. */
 export const AUTH_EVENT_PARAM = "oh_auth";
 export type AuthEvent = "sign_up" | "login";

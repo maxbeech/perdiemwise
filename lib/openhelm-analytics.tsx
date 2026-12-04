@@ -47,12 +47,11 @@
  * load gtag.js in a native shell.
  */
 "use client";
-import { ActiveReturnTracker } from "./active-return-tracker";
 
 import { Suspense, useEffect, useRef } from "react";
 import Script from "next/script";
 import { usePathname, useSearchParams } from "next/navigation";
-import { USER_PROPERTY_PLAN, USER_PROPERTY_REF, type AnalyticsPlan } from "./openhelm-analytics-mp";
+import { USER_PROPERTY_PLAN, USER_PROPERTY_REF, USER_PROPERTY_TEST, type AnalyticsPlan } from "./openhelm-analytics-mp";
 
 export { userRefFor, type AnalyticsPlan } from "./openhelm-analytics-mp";
 
@@ -113,11 +112,26 @@ export function track(event: string, params: Record<string, unknown> = {}): bool
  * computed on the server so the raw id never reaches the browser. Respect the
  * product's consent rules: call it only where you'd send events.
  */
-export function identify({ userRef, plan }: { userRef: string; plan: AnalyticsPlan }): boolean {
+export function identify({ userRef, plan, isTest = false }: { userRef?: string | null; plan: AnalyticsPlan; isTest?: boolean }): boolean {
   if (!analyticsEnabled) return false;
   if (typeof window === "undefined") return false;
-  pushCommand("set", "user_properties", { [USER_PROPERTY_REF]: userRef, [USER_PROPERTY_PLAN]: plan });
+  pushCommand("set", "user_properties", {
+    [USER_PROPERTY_REF]: userRef ?? null,
+    [USER_PROPERTY_PLAN]: plan,
+    // Null clears a prior test marker when the browser changes to a real user.
+    [USER_PROPERTY_TEST]: isTest ? "true" : null,
+  });
   return true;
+}
+
+/** Clear journey properties when the visitor revokes consent. */
+export function clearAnalyticsIdentity() {
+  if (!analyticsEnabled || typeof window === "undefined") return;
+  pushCommand("set", "user_properties", {
+    [USER_PROPERTY_REF]: null,
+    [USER_PROPERTY_PLAN]: null,
+    [USER_PROPERTY_TEST]: null,
+  });
 }
 
 /** Send a page_view for one resolved URL. Exported for tests and for products
@@ -195,7 +209,6 @@ gtag('config', '${MEASUREMENT_ID}', { send_page_view: false });`}
       </Script>
       <Suspense fallback={null}>
         <PageViews />
-        <ActiveReturnTracker measurementId={MEASUREMENT_ID} />
       </Suspense>
     </>
   );

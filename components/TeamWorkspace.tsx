@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { captureServerError } from "@/lib/observability";
+import { trackEvent } from "@/lib/analytics-events";
+import { captureServerError, captureServerMessage } from "@/lib/observability";
 
 type Team = { id: string; name: string; owner_id: string; created_at: string };
 type TeamTrip = { id: string; user_id: string; kind: string; name: string; total: number; data: Record<string, unknown>; created_at: string };
@@ -35,18 +36,40 @@ export default function TeamWorkspace() {
 
   async function createTeam() {
     setMessage(null);
-    const res = await fetch("/api/team", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ name }) });
-    const data = await res.json();
-    if (!res.ok) return setMessage(data.error ?? "Could not create team.");
-    setName(""); setTeams((current) => [...current, data.team]); setSelected(data.team); setMessage("Workspace created.");
+    try {
+      const res = await fetch("/api/team", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ name }) });
+      const data = await res.json();
+      if (res.status !== 201) {
+        captureServerMessage("team_create_failed", { scope: "team-workspace", step: "create-team", status: res.status });
+        trackEvent("team_create_failed", { reason: `http_${res.status}` });
+        return setMessage(data.error ?? "Could not create team.");
+      }
+      trackEvent("team_created", {});
+      setName(""); setTeams((current) => [...current, data.team]); setSelected(data.team); setMessage("Workspace created.");
+    } catch (e) {
+      captureServerError(e, { scope: "team-workspace", step: "create-team" });
+      trackEvent("team_create_failed", { reason: "exception" });
+      setMessage("Could not create the workspace. Please try again.");
+    }
   }
   async function invite() {
     if (!selected) return;
     setMessage(null); setInviteUrl(null);
-    const res = await fetch("/api/team/invite", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ teamId: selected.id, email }) });
-    const data = await res.json();
-    if (!res.ok) return setMessage(data.error ?? "Could not create invitation.");
-    setInviteUrl(data.inviteUrl); setEmail(""); setMessage("Invitation created. Copy the link below and send it to the teammate.");
+    try {
+      const res = await fetch("/api/team/invite", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ teamId: selected.id, email }) });
+      const data = await res.json();
+      if (!res.ok) {
+        captureServerMessage("team_invite_failed", { scope: "team-workspace", step: "create-invite", status: res.status });
+        trackEvent("team_invite_failed", { reason: `http_${res.status}` });
+        return setMessage(data.error ?? "Could not create invitation.");
+      }
+      trackEvent("team_invite_created", {});
+      setInviteUrl(data.inviteUrl); setEmail(""); setMessage("Invitation created. Copy the link below and send it to the teammate.");
+    } catch (e) {
+      captureServerError(e, { scope: "team-workspace", step: "create-invite", teamId: selected.id });
+      trackEvent("team_invite_failed", { reason: "exception" });
+      setMessage("Could not create the invitation. Please try again.");
+    }
   }
   const total = trips.reduce((sum, t) => sum + (Number(t.total) || 0), 0);
 

@@ -1,5 +1,29 @@
 # Changelog
 
+## [Unreleased] — 2026-12-01 — Journey analytics instrumentation
+
+### Added
+- Journey events for the team workspace (`team_created`, `team_invite_created`, `team_invite_opened`, `team_invite_accepted`), the billing portal (`billing_portal_opened`) and first free use (`free_user`, once per browser). Each has a failure event (`team_create_failed`, `team_invite_failed`, `team_invite_accept_failed`, `billing_portal_failed`) with a code reason.
+- Per-user properties: `oh_user_ref`, `oh_plan` (now including `anonymous`) and `oh_is_test` (set only for accounts whose auth metadata has `is_test: true`).
+- `lib/analytics-consent.ts`: the single consent check that gates the per-user properties and `free_user`.
+- Shared `active-return-v1` tracker emits `oh_first_visit` and `oh_active_return` with the original cohort date and contract, only on granted consent and a visible trusted interaction after a new 30-minute-idle session at least three hours after first visit.
+- `test/journey-analytics.test.mts`: test-marker, hash, consent, emission and failure-capture checks (run in `npm test`).
+
+### Changed
+- `/api/analytics/identity` returns the test-user marker and answers 503 on a lookup failure instead of reporting a signed-in visitor as signed out.
+- Sign-in identity is set only when consent is granted; a visitor with no account is marked `oh_plan: anonymous` under the same rule.
+- Team create, invite and accept, and billing-portal opens now send an event on success and on failure, and report thrown errors to Sentry, so a stalled action is visible.
+- Rejected (non-OK) responses for checkout, team create/invite/accept and billing portal now also report to Sentry, not only to analytics.
+- The sign-in form catches a thrown request: it previously stayed on "sending" with no event. It now sends `login_failed` (`otp_request`) and reports to Sentry.
+- A Stripe return that cannot be confirmed as paid reports `purchase_confirmation_failed` to Sentry from the account page.
+- Active-return tracking waits for server-verified identity initialization, so its first-visit event cannot precede consented user properties.
+- GA4 enhanced measurement is disabled for the exact `https://www.perdiemwise.com` stream; explicit app page views remain the only page-view owner.
+
+### Known gaps
+- Visitors can allow or decline product analytics in Analytics preferences.
+- `subscription_cancelled` is not sent. It must come from the Stripe webhook through the generated Measurement Protocol client, which cannot yet carry a user reference.
+- The M&IE calculator does not send calculation events (not in the journey's source list).
+
 ## [Unreleased] — 2026-11-26 — Lifecycle refresh: GSA mileage rate post cites the IRS announcement
 
 ### Changed

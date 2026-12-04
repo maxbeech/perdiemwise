@@ -59,6 +59,7 @@ export const MAX_EVENTS_PER_REQUEST = 25;
  */
 export const USER_PROPERTY_REF = "oh_user_ref";
 export const USER_PROPERTY_PLAN = "oh_plan";
+export const USER_PROPERTY_TEST = "oh_is_test";
 export type AnalyticsPlan = "anonymous" | "free" | "paid";
 
 /**
