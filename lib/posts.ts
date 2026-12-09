@@ -3360,3 +3360,86 @@ const WEEK7_POSTS: Post[] = [
 ];
 
 POSTS.push(...WEEK7_POSTS);
+
+const WEEK8_POSTS: Post[] = [
+  {
+    slug: "irs-per-diem-rates-explained",
+    title: "IRS Per Diem Rates: Which Figure Applies to Your Trip",
+    description:
+      "The IRS does not set ordinary per diem rates. Where the figures come from, the FY2027 rates from 1 October 2026, and the high-low option.",
+    keyword: "irs per diem",
+    supportingKeywords: [
+      "irs per diem rates",
+      "high-low method per diem",
+      "gsa per diem rates",
+      "per diem rates 2027",
+      "irs notice per diem",
+      "high-cost localities",
+      "standard conus per diem",
+      "meals and incidental expenses",
+      "irs high low per diem",
+      "per diem first and last day",
+    ],
+    longTailPhrases: [
+      "does the irs set per diem rates",
+      "what is the irs per diem rate for 2027",
+      "irs high low per diem rates from october 2026",
+    ],
+    category: "Academy",
+    date: "2026-12-09",
+    readMins: 7,
+    body: [
+      { type: "p", text: "Search for irs per diem and you will find a rate table, a tax page and a notice number, often on the same screen. The short answer is that the IRS does not publish a per diem table for ordinary travel. The figures come from the General Services Administration, and the IRS decides only when an employer may use a different, optional method and which places count as expensive. This guide explains which figure applies to a trip, uses the rates in force from 1 October 2026, and works one four-night trip through both routes so the difference shows up in dollars of expense rather than in the abstract." },
+      { type: "callout", title: "TL;DR", text: "The IRS does not set per diem rates for ordinary travel: GSA does. The IRS publishes the optional high-low rates and the list of high-cost localities by notice. For FY2027 the standard CONUS rate is $113 for lodging and $68 for meals and incidental expenses, a full day of $181. IRS Notice 2026-60 sets the high-low figures for travel on or after 1 October 2026." },
+      { type: "h2", text: "Why people search for an IRS per diem" },
+      { type: "p", text: "Most of the confusion comes from tax. An employer that reimburses an employee for travel away from home can pay a per diem allowance without the payment becoming taxable income, provided the payment follows the substantiation and return rules of an accountable plan. The [is per diem taxable](/blog/is-per-diem-taxable) guide covers that test in full. The tax rules point the reader to the IRS, but the number they need is a rate, and the rate comes from somewhere else. That is why an expense team searching for an IRS per diem often lands on a GSA table." },
+      { type: "h2", text: "Where the figures come from" },
+      { type: "p", text: "The federal travel rules set up the per diem system. GSA publishes a lodging rate and a meals and incidental expenses (M&IE) rate for each city and county in the continental United States, and it does so for each fiscal year, which begins on 1 October. The [GSA per diem rates explained](/blog/gsa-per-diem-rates-explained) guide walks through how those tables are laid out. An employer that pays the city rate, or the standard rate where a city has none, is following the government schedule directly." },
+      { type: "p", text: "The IRS adds a second route. Its high-low method is optional. It replaces the city-by-city lookup with one daily figure for high-cost localities and one for everywhere else, and it lists which localities count as high-cost. An employer that adopts the method does not need to look up each city, but it must apply the figures to the travel its policy covers, and the notice sets out the conditions. Both routes are legitimate, and the choice is a policy decision rather than a tax trick." },
+      { type: "h2", text: "The FY2027 standard rate" },
+      { type: "p", text: "A city with no published rate falls back to the standard CONUS rate. For fiscal year 2027, which runs from 1 October 2026 to 30 September 2027, GSA set the standard lodging rate at $113, up $3 from $110 after a freeze in FY2026. The standard M&IE rate stays at $68, and the M&IE tiers from $68 to $92 were not revised for FY2027. The full standard day is therefore $181. GSA also lists 295 non-standard areas where the lodging ceiling is set above the standard figure, so a city name alone does not tell you which rate applies." },
+      { type: "p", text: "The [standard CONUS per diem rate explained](/blog/standard-conus-per-diem-rate-explained) post covers the fallback in more detail, and the [2026 CONUS rate table](/blog/per-diem-rates-2026-conus-table) shows the earlier year's figures for comparison. Always read the fiscal year printed on a rate before you copy it into a claim." },
+      { type: "h2", text: "What changed from 1 October 2026" },
+      { type: "p", text: "IRS Notice 2026-60, dated 25 September 2026, updates the high-low figures for travel on or after 1 October 2026. For other CONUS localities the combined daily figure rises to $230, from $225, and the M&IE part is $74, unchanged. For high-cost localities the combined figure rises to $329, from $319, and M&IE is $86, also unchanged. A high-cost locality is one whose federal per diem rate is at least $280. The notice adds Tucson, Arizona; San Mateo, Foster City and Belmont, California; Albuquerque, New Mexico; and Cody, Wyoming, removes Panama City, Florida, and changes the calendar periods for 15 localities." },
+      { type: "p", text: "These figures are taken from a secondary report of the notice, so check the notice itself before a figure goes into a claim. The table below puts the routes side by side." },
+      { type: "table", caption: "Per diem rate bases for travel from 1 October 2026", headers: ["Rate basis", "Full-day total", "M&IE part", "When it applies"], rows: [
+        ["Standard CONUS, FY2027", "$181 ($113 lodging, $68 M&IE)", "$68", "A city with no published GSA rate"],
+        ["City rate, GSA", "Set for each city", "Set for each city", "A city with its own published rate"],
+        ["High-low, other CONUS localities", "$230", "$74", "Employer has adopted the high-low method"],
+        ["High-low, high-cost localities", "$329", "$86", "Same method, for localities on the IRS list"],
+      ] },
+      { type: "h2", text: "A worked trip: four nights, two routes" },
+      { type: "p", text: "Take an employee who leaves on Monday 11 January 2027 and returns on Friday 15 January 2027. That is four nights in a city with no published rate, so the standard CONUS figures apply. The first and last calendar days are partial days for meals. Working the standard route line by line gives the following." },
+      { type: "ol", items: [
+        "Lodging for four nights: 4 × $113 = $452.",
+        "First and last day M&IE: 75 per cent of $68 is $51, so 2 × $51 = $102.",
+        "Full day M&IE for the three middle days: 3 × $68 = $204.",
+        "Total claim on the standard route: $452 + $102 + $204 = $758.",
+      ] },
+      { type: "p", text: "The 75 per cent rule for partial days is explained in the [first and last day rule](/blog/gsa-per-diem-first-and-last-day-75-percent-rule) post. It is the rule PerDiemWise applies to M&IE on the first and last day of a trip, so the same arithmetic appears in the calculator when you enter these dates." },
+      { type: "p", text: "On the high-low route, a full day for an other-CONUS locality is $230 in total, against $181 at the standard rate. Over four full days that is $920 against $724, a difference of $196. That gap is the reason the choice matters, but it is not a like-for-like swap for this trip. The partial-day treatment under the high-low method is set by the notice and can differ from the standard route, so the figure for the two partial days must be taken from the notice before the two routes are compared on this trip." },
+      { type: "h2", text: "Choosing between the routes" },
+      { type: "ul", items: [
+        "Use the city rate, or the standard CONUS fallback, when the employer has not adopted the high-low method. This is the default in most expense policies.",
+        "Use a high-low figure only when the employer has adopted the method in writing and applies it to the travel its policy covers.",
+        "Check the fiscal year before copying any figure. Travel that crosses 1 October can use both years' rates, depending on the dates of the lodging.",
+        "Keep whatever record the chosen route requires, whether that is the receipts for lodging or the policy record that adopts the high-low method.",
+      ] },
+      { type: "h2", text: "Where PerDiemWise fits" },
+      { type: "p", text: "The [per diem calculator](/per-diem) uses the GSA rate for the city and dates you enter, falls back to the standard CONUS rate where a city has none, and works out M&IE for partial days with the 75 per cent rule. It does not run the high-low method for you. If your employer has adopted that method, take the figures from the notice and apply them yourself, and check the fiscal year shown with each result before you copy it." },
+      { type: "faq", items: [
+        { q: "Does the IRS set per diem rates?", a: "Not for ordinary travel. GSA sets the city and standard CONUS rates for each fiscal year. The IRS publishes the optional high-low rates and the list of high-cost localities in a notice, most recently IRS Notice 2026-60 for travel on or after 1 October 2026." },
+        { q: "What is the IRS per diem rate for 2027?", a: "There is no single IRS figure. The FY2027 standard CONUS rate is $113 for lodging and $68 for meals and incidental expenses, a full day of $181. The high-low figures from 1 October 2026 are $230 for other CONUS localities and $329 for high-cost localities." },
+        { q: "Can an employer use the high-low method for every trip?", a: "Only if it has adopted the method and applies it to the travel its policy covers. The notice sets out the conditions, which this article does not reproduce, so read it before relying on the method." },
+        { q: "Is the M&IE rate lower on the first and last day?", a: "Yes. Partial days use 75 per cent of the M&IE rate. At the FY2027 standard M&IE of $68, the first and last day figure is $51." },
+      ] },
+    ],
+    sources: [
+      { label: "IRS Notice 2026-60: high-low per diem rates and high-cost localities", url: "https://www.irs.gov/pub/irs-drop/n-26-60.pdf" },
+      { label: "GSA per diem rates", url: "https://www.gsa.gov/travel/plan-book/per-diem-rates" },
+      { label: "Federal Register: maximum per diem reimbursement rates for the continental United States (FY2027)", url: "https://www.federalregister.gov/documents/2026/09/10/2026-18439/maximum-per-diem-reimbursement-rates-for-the-continental-united-states-conus" },
+    ],
+  },
+];
+
+POSTS.push(...WEEK8_POSTS);
