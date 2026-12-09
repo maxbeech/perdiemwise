@@ -1,5 +1,10 @@
 # Changelog
 
+## [Unreleased] — 2026-12-09 — Guide: IRS per diem rates
+
+### Added
+- `irs-per-diem-rates-explained`: explains that GSA, not the IRS, sets ordinary per diem rates, the FY2027 standard CONUS figures from 1 October 2026, the high-low figures in IRS Notice 2026-60, and a worked four-night trip.
+
 ## [Unreleased] — 2026-12-01 — Journey analytics instrumentation
 
 ### Added
