@@ -1,5 +1,10 @@
 # Changelog
 
+
+## 2026-12-10
+
+- Sentry logs quota: the console integration now forwards only `warn` and `error` to Sentry logs. `log` and `info` lines stay in the host logs. The previous setting sent every console line, which used up the shared monthly logs allowance.
+
 ## [Unreleased] — 2026-12-01 — Journey analytics instrumentation
 
 ### Added
