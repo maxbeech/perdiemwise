@@ -112,6 +112,9 @@ per diem rates 2027 | 720/L; gsa per diem rates 2027 | 720/L; gsa mileage rate 2
 - [x] Home page title and description rewritten around per diem and mileage; hub guides linked from home, blog index and every guide
 - [x] Truck driver calculator extended to 30 September 2027 (IRS Notice 2026-60)
 - [x] Sitemap lastModified fixed; legacy URLs kept in the sitemap at low priority
+- [x] Deployed to production (Helm7 `dep_34ttme3fedztbxce4g5v`, commit 4abb813) and verified live on 2026-12-11: 9 guides return 200 with self-canonicals and are in the sitemap (417 URLs)
+- [x] Sitemap resubmitted in Search Console on 2026-12-11
+- [ ] Shorten the site title suffix (" · PerDiemWise" adds 14 characters, so rendered guide titles run 59 to 71 characters and may truncate in results)
 - [ ] IRS 2027 mileage rate (not yet published)
 - [ ] Person to approve the noindex and redirect proposals in the audit
 - [ ] Pull per-page indexing status once new pages have been crawled for a week
