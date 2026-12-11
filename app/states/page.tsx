@@ -4,8 +4,8 @@ import { US_STATES, locationsInState } from "@/lib/states";
 import { Container, Eyebrow } from "@/components/ui";
 
 export const metadata: Metadata = {
-  title: "Per Diem Rates by State (FY2026)",
-  description: "GSA FY2026 per diem rates for all 50 states and DC. See each state's listed cities and the standard rate that applies everywhere else.",
+  title: "Per Diem Rates by State (FY2027)",
+  description: "GSA FY2027 per diem rates for all 50 states and DC. See each state's listed cities and the standard rate that applies everywhere else.",
   alternates: { canonical: "/states" },
 };
 
@@ -17,7 +17,7 @@ export default function StatesIndex() {
         Per diem rates by state
       </h1>
       <p className="mt-3 max-w-2xl text-ink-soft">
-        Choose a state for its FY2026 GSA per diem cities and the standard rate that covers everywhere else.
+        Choose a state for its FY2027 GSA per diem cities and the standard rate that covers everywhere else.
       </p>
       <div className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4">
         {US_STATES.map((s) => {

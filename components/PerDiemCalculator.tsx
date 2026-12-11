@@ -106,7 +106,7 @@ export default function PerDiemCalculator({ initialSlug }: { initialSlug?: strin
               <Stat label="Total per diem" value={usd(result.total)} sub={result.location.isStandard ? "standard rate" : `${result.location.city}, ${result.location.state}`} highlight />
             </div>
             {result.mealsDeducted > 0 && <p className="mt-2.5 text-xs text-muted">Provided meals reduced M&amp;IE by <span className="tnum">{usd(result.mealsDeducted)}</span> (incidentals are always retained).</p>}
-            {result.location.isStandard && <p className="mt-2.5 rounded-xl bg-clay/10 px-3 py-2 text-xs text-clay">Not separately listed by GSA — the <strong>standard CONUS rate</strong> ($110 lodging / $68 M&amp;IE) is applied.</p>}
+            {result.location.isStandard && <p className="mt-2.5 rounded-xl bg-clay/10 px-3 py-2 text-xs text-clay">Not separately listed by GSA — the <strong>standard CONUS rate</strong> ($113 lodging / $68 M&amp;IE for FY2027) is applied.</p>}
 
             <div className="mt-4 flex items-center justify-between">
               <h3 className="font-mono text-xs uppercase tracking-[0.14em] text-muted">Day-by-day</h3>

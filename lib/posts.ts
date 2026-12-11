@@ -1,3 +1,8 @@
+import { HANDBOOK_A_POSTS } from "./pillar-handbooks-a";
+import { HANDBOOK_B_POSTS } from "./pillar-handbooks-b";
+import { DATA_PILLAR_POSTS } from "./pillar-data-guides";
+import { PILLAR_IMAGES } from "./pillar-images";
+
 export type Block =
   | { type: "h2"; text: string }
   | { type: "h3"; text: string }
@@ -45,6 +50,10 @@ export interface Post {
   date: string;
   readMins: number;
   author?: string; // defaults to "PerDiemWise Content Team" in the page template
+  /** True for the hub/pillar guides that other guides and rate pages link up to. */
+  pillar?: boolean;
+  /** ISO date of the last substantive refresh; falls back to `date` in the page schema. */
+  updated?: string;
   schemaType?: SchemaType;
   review?: ReviewMeta; // required when schemaType === "Review"
   featuredImage?: FeaturedImage;
@@ -1252,9 +1261,9 @@ const WEEK2_POSTS: Post[] = [
   },
   {
     slug: "per-diem-employee-rights",
-    title: "Per Diem Employee Rights: Are You Entitled?",
+    title: "Per Diem Employee Rights: Does Federal Law Require It?",
     description:
-      "Most private-sector employees aren't legally entitled to per diem, but some jobs and contracts require it. Here's when and how much you can expect.",
+      "Federal law does not require most private employers to pay per diem, but contracts and some jobs do. See when you are entitled and how much.",
     keyword: "per diem employee rights",
     supportingKeywords: [
       "am I entitled to per diem",
@@ -1387,7 +1396,7 @@ const WEEK2_POSTS: Post[] = [
     slug: "types-of-per-diem-allowances",
     title: "Types of Per Diem Allowances Explained",
     description:
-      "Per diem comes in two forms: a lodging cap and an M&IE daily amount. Some employers also pay a flat combined stipend. Here's how each type works and is taxed.",
+      "Per diem comes as a lodging cap, a daily M&IE amount or a flat stipend. See how each type works and how it is taxed. Pick the right one.",
     keyword: "per diem allowance",
     supportingKeywords: [
       "types of per diem",
@@ -1654,9 +1663,9 @@ POSTS.push(...WEEK2_POSTS);
 export const WEEK3_POSTS: Post[] = [
   {
     slug: "federal-travel-regulation-explained",
-    title: "Federal Travel Regulation (FTR): A Practical Guide",
+    title: "Federal Travel Regulation (FTR) Explained for Per Diem",
     description:
-      "Understand the Federal Travel Regulation: who follows it, how it sets per diem limits, and how it differs from the JTR and DSSR.",
+      "What the FTR says about per diem, who must follow it, and how it differs from the JTR and DSSR. Read the plain-English guide.",
     keyword: "federal travel regulation",
     supportingKeywords: [
       "41 CFR Chapters 300-304",
@@ -1737,9 +1746,9 @@ export const WEEK3_POSTS: Post[] = [
   },
   {
     slug: "per-diem-rates-2026-conus-table",
-    title: "Per Diem Rates 2026: The Full CONUS Table, Explained",
+    title: "Per Diem Rates 2026: CONUS Table and FY2027 Update",
     description:
-      "See how FY2026 CONUS per diem rates work, when seasonal city rates apply, and how to check the right rate for your trip.",
+      "FY2026 per diem rates ($110 + $68) ended on 30 September 2026. See the 2026 table, what FY2027 changed and how to find your city.",
     keyword: "per diem rates 2026",
     supportingKeywords: [
       "FY2026 per diem rates",
@@ -1760,6 +1769,7 @@ export const WEEK3_POSTS: Post[] = [
     ],
     category: "News",
     date: "2026-10-01",
+    updated: "2026-12-11",
     readMins: 8,
     schemaType: "Article",
     featuredImage: {
@@ -1769,6 +1779,7 @@ export const WEEK3_POSTS: Post[] = [
       creditUrl: "https://www.pexels.com/@beate-vogl-852640107",
     },
     body: [
+      { type: "callout", title: "Update, 11 December 2026", text: "FY2026 ended on 30 September 2026. The current standard rate is $113 lodging + $68 M&IE = $181 a day, and 261 of 297 listed locations raised their peak cap. This page keeps the FY2026 table for trips dated before 1 October 2026. For current rates read [what changed in FY2027](/blog/gsa-per-diem-rates-fy2027-what-changed) or [the per diem handbook](/blog/per-diem-handbook)." },
       { type: "callout", title: "TL;DR", text: "FY2026 runs 1 October 2025 to 30 September 2026. The standard CONUS rate is $178/day ($110 lodging + $68 M&IE) and covers roughly 85% of US counties automatically. Around 300 higher-cost destinations get their own locality rate instead, and in many of those, lodging caps change month to month while M&IE stays fixed all year. Never assume the standard rate applies — look up your specific destination before you book." },
       { type: "p", text: "Federal travel season runs on a different calendar to everyone else's. Fiscal year 2026 rates took effect on 1 October 2025, and they'll stay in force until 30 September 2026, so if you're booking a trip anywhere in that window, these are the numbers that govern your reimbursement. The trouble is that most people only ever check one figure — the standard rate — when the real answer often depends on which county you're in and which month you're travelling." },
       { type: "h2", text: "The FY2026 fiscal year window" },
@@ -1812,9 +1823,9 @@ export const WEEK3_POSTS: Post[] = [
   },
   {
     slug: "per-diem-vs-mileage-reimbursement",
-    title: "Per Diem vs. Mileage Reimbursement: What's the Difference?",
+    title: "Per Diem vs Mileage Reimbursement: Which to Claim",
     description:
-      "Compare per diem and mileage reimbursement, see when each applies, and learn how both can be claimed on one business trip.",
+      "Per diem pays lodging and meals; mileage pays for your car. See when each applies, the 2026 IRS rate and how to claim both on one trip.",
     keyword: "per diem vs mileage reimbursement",
     supportingKeywords: [
       "can I claim per diem and mileage",
@@ -1961,9 +1972,9 @@ export const WEEK3_POSTS: Post[] = [
   },
   {
     slug: "washington-dc-per-diem-rate",
-    title: "Washington DC Per Diem Rate: A Practical Guide",
+    title: "Washington DC Per Diem Rate FY2027: Up to $295",
     description:
-      "Check the FY2027 Washington DC per diem area, M&IE allowance and seasonal lodging caps before booking a business trip.",
+      "Washington DC per diem for FY2027: lodging from $192 to $295 a night plus $92 M&IE. See the month-by-month caps before you book.",
     keyword: "washington dc per diem rate",
     supportingKeywords: [
       "dc per diem rate 2026",
@@ -2235,9 +2246,9 @@ export const WEEK3_POSTS: Post[] = [
   },
   {
     slug: "conus-per-diem-rates-standard",
-    title: "CONUS Per Diem Rates: How the Standard Rate Works",
+    title: "CONUS Per Diem Rates FY2027: Standard Rate Explained",
     description:
-      "Learn when the GSA standard CONUS per diem rate applies and when a destination has its own non-standard rate.",
+      "The FY2027 standard CONUS per diem is $113 lodging plus $68 M&IE. See when it applies, when a city has its own rate and how to check yours.",
     keyword: "conus per diem rates",
     supportingKeywords: [
       "conus meaning per diem",
@@ -2316,9 +2327,9 @@ export const WEEK3_POSTS: Post[] = [
   },
   {
     slug: "printable-mileage-log-template",
-    title: "Printable Mileage Log: A Free IRS-Compliant Template",
+    title: "Printable Mileage Log: Free IRS-Compliant Template",
     description:
-      "Download a practical mileage-log template and learn the IRS recordkeeping details needed to keep your business miles audit-ready.",
+      "Get a free mileage log template and the IRS recordkeeping details that keep business miles audit-ready. Copy it and start logging today.",
     keyword: "printable mileage log",
     supportingKeywords: [
       "mileage log template",
@@ -2556,9 +2567,9 @@ export const WEEK3_POSTS: Post[] = [
   },
   {
     slug: "oconus-vs-conus-per-diem",
-    title: "OCONUS vs. CONUS Per Diem: What's the Difference?",
+    title: "OCONUS vs CONUS Per Diem: What Is the Difference?",
     description:
-      "Understand CONUS and OCONUS per diem: which agency sets each rate, why they differ, and where to find the current amount.",
+      "CONUS vs OCONUS per diem: GSA sets mainland rates, the DoD sets Alaska and Hawaii, State sets foreign. Find which table applies to you.",
     keyword: "oconus vs conus per diem",
     supportingKeywords: [
       "what is OCONUS per diem",
@@ -2979,9 +2990,9 @@ POSTS.push(...WEEK3_POSTS);
 const WEEK4_POSTS: Post[] = [
   {
     slug: "gsa-mileage-rate-2026",
-    title: "GSA Mileage Rate 2026: Why the Federal Rate Follows the IRS",
+    title: "GSA Mileage Rate 2026: 72.5 and 76 Cents Explained",
     description:
-      "The GSA mileage rate for official car travel matches the IRS business rate: 72.5 cents before 1 July 2026 and 76 cents after. Here's how to price a trip that crosses the change.",
+      "The GSA mileage rate follows the IRS: 72.5 cents to 30 June 2026, 76 cents from 1 July. See how to price a trip across the change.",
     keyword: "gsa mileage rate 2026",
     supportingKeywords: [
       "gsa mileage rate",
@@ -3064,9 +3075,9 @@ POSTS.push(...WEEK4_POSTS);
 const WEEK5_POSTS: Post[] = [
   {
     slug: "irs-car-allowance",
-    title: "IRS Car Allowance: When It Is Taxable and When a Mileage Rate Is Better",
+    title: "IRS Car Allowance: Taxable or Not? Mileage Compared",
     description:
-      "A flat monthly car allowance is generally taxable wages. Paying the IRS business rate per mile under an accountable plan can be tax-free. Here is the worked comparison.",
+      "A flat car allowance is usually taxable wages. The IRS mileage rate under an accountable plan can be tax-free. See the worked comparison.",
     keyword: "irs car allowance",
     supportingKeywords: [
       "car allowance taxable",
@@ -3443,3 +3454,13 @@ const WEEK8_POSTS: Post[] = [
 ];
 
 POSTS.push(...WEEK8_POSTS);
+
+// Hub / pillar guides (written separately, see lib/pillar-*.ts). Marked as
+// pillars so the blog index, home page and every other guide link up to them.
+POSTS.push(
+  ...[...HANDBOOK_A_POSTS, ...HANDBOOK_B_POSTS, ...DATA_PILLAR_POSTS].map((p) => ({
+    ...p,
+    pillar: true,
+    featuredImage: PILLAR_IMAGES[p.slug],
+  })),
+);

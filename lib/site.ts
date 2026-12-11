@@ -10,9 +10,9 @@ export const SITE = {
   url: CANONICAL_ORIGIN,
   tagline: "Free GSA per diem & IRS mileage calculator",
   description:
-    "Free per diem calculator using the official GSA FY2026 lodging and M&IE rates — with the 75% first-and-last-day rule built in — plus an IRS 2026 mileage reimbursement calculator. Real government rates, itemized day by day.",
+    "Free per diem calculator using the official GSA FY2027 lodging and M&IE rates — with the 75% first-and-last-day rule built in — plus an IRS 2026 mileage reimbursement calculator. Real government rates, itemized day by day.",
   email: "hello@perdiemwise.com",
-  fyShort: "FY2026",
+  fyShort: "FY2027",
 };
 
 // Single source of truth for the IRS optional standard mileage rates. The IRS

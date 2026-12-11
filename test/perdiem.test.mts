@@ -21,12 +21,12 @@ function test(name: string, fn: () => void) {
 }
 
 console.log("GSA dataset integrity");
-test("standard rate is $110 lodging / $68 M&IE", () => {
-  assert.equal(STANDARD_LODGING, 110);
+test("current (FY2027) standard rate is $113 lodging / $68 M&IE", () => {
+  assert.equal(STANDARD_LODGING, 113);
   assert.equal(STANDARD_MIE, 68);
 });
-test("298 locations, all with 12 monthly lodging values and a valid M&IE tier", () => {
-  assert.equal(LOCATIONS.length, 298);
+test("297 locations, all with 12 monthly lodging values and a valid M&IE tier", () => {
+  assert.equal(LOCATIONS.length, 297);
   const tiers = new Set(MIE_BREAKDOWN.map((t) => t.total));
   for (const l of LOCATIONS) {
     assert.equal(l.lodging.length, 12, `${l.slug} lodging length`);
@@ -125,7 +125,7 @@ test("negative / NaN legs are ignored", () => {
   assert.equal(calculateMileage([-5, NaN, 40], "business", "2026-03-01").amount, 29); // 40 x 0.725
 });
 
-console.log("Transportation-industry per diem (IRS Notice 2025-54)");
+console.log("Transportation-industry per diem (IRS Notices 2025-54 and 2026-60)");
 test("10 CONUS qualifying days use $80/day and 80% deduction", () => {
   const r = calculateTruckerPerDiem({ startDate: "2026-03-01", endDate: "2026-03-10", region: "conus" });
   assert.equal(r.days, 10);
@@ -139,8 +139,10 @@ test("OCONUS uses the verified $86 rate", () => {
   assert.equal(r.deductibleAmount, 137.6);
 });
 test("unverified dates fail explicitly instead of guessing a rate", () => {
-  assert.throws(() => calculateTruckerPerDiem({ startDate: "2026-09-30", endDate: "2026-10-01", region: "conus" }), /No verified transportation-industry rate/);
-  assert.equal(TRANSPORTATION_PER_DIEM.source, "https://www.irs.gov/pub/irs-drop/n-25-54.pdf");
+  assert.throws(() => calculateTruckerPerDiem({ startDate: "2027-09-30", endDate: "2027-10-01", region: "conus" }), /No verified transportation-industry rate/);
+  // A trip over 1 October 2026 is covered: Notice 2026-60 kept $80 / $86.
+  assert.equal(calculateTruckerPerDiem({ startDate: "2026-09-30", endDate: "2026-10-01", region: "conus" }).grossPerDiem, 160);
+  assert.equal(TRANSPORTATION_PER_DIEM.source, "https://www.irs.gov/pub/irs-drop/n-26-60.pdf");
 });
 
 console.log("State helpers");

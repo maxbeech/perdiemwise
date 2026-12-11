@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import PerDiemCalculator from "@/components/PerDiemCalculator";
 import MileageCalculator from "@/components/MileageCalculator";
@@ -6,6 +7,21 @@ import { SITE, IRS_MILEAGE_2026 } from "@/lib/site";
 import { FISCAL_YEAR, LOCATIONS, STANDARD_LODGING, STANDARD_MIE } from "@/lib/gsa";
 import { US_STATES } from "@/lib/states";
 import { getPost } from "@/lib/posts";
+
+export const metadata: Metadata = {
+  title: { absolute: "Per Diem & Mileage Calculator: GSA FY2027, IRS 2026" },
+  description: "Free per diem and mileage calculator on the official GSA FY2027 rates ($113 + $68 standard) and IRS 2026 mileage rates. Itemised and copy-ready.",
+  alternates: { canonical: "/" },
+};
+
+const HUB_GUIDES = [
+  "per-diem-handbook",
+  "per-diem-mileage-rate-2026-2027",
+  "gsa-per-diem-rates-fy2027-what-changed",
+  "mileage-reimbursement-handbook",
+  "highest-per-diem-cities-fy2027",
+  "employer-travel-reimbursement-handbook",
+];
 
 const POPULAR = ["new-york-city-ny", "san-francisco-ca", "washington-dc", "chicago-il", "boston-ma", "los-angeles-ca", "seattle-wa", "denver-co", "austin-tx", "miami-fl", "las-vegas-nv", "san-diego-ca"];
 
@@ -22,14 +38,14 @@ const FEATURED_GUIDES = [
 ];
 
 const FAQ = [
-  { q: "What is the standard per diem rate for 2026?", a: `For FY${FISCAL_YEAR} the standard CONUS per diem is $${STANDARD_LODGING} for lodging and $${STANDARD_MIE} for meals & incidentals — $${STANDARD_LODGING + STANDARD_MIE} a day combined. Higher-cost cities have their own GSA rates.` },
+  { q: "What is the standard per diem rate for 2026 and 2027?", a: `For FY${FISCAL_YEAR} (1 October 2026 to 30 September 2027) the standard CONUS per diem is $${STANDARD_LODGING} for lodging and $${STANDARD_MIE} for meals & incidentals — $${STANDARD_LODGING + STANDARD_MIE} a day combined. Higher-cost cities have their own GSA rates.` },
   { q: "How is per diem calculated on travel days?", a: "Meals & incidentals (M&IE) are paid at 75% on your first and last day of travel and 100% on each full day in between. Lodging is paid per night for each overnight stay, at the rate for that month." },
   { q: "What is the 2026 IRS mileage rate?", a: "The 2026 IRS standard mileage rate for business is 72.5¢ per mile from January 1 to June 30 and 76¢ per mile from July 1 after a mid-year adjustment. Medical or moving is 20.5¢ then 23.5¢, and charitable driving is 14¢." },
   { q: "Is per diem taxable?", a: "Per diem within the federal rate and backed by an expense report is not taxable. Amounts above the federal rate, or paid without substantiation, become taxable income." },
 ];
 
 const COMPARE = [
-  ["Official GSA FY2026 rates", true, true, false],
+  ["Official GSA FY2027 rates", true, true, false],
   ["75% first & last-day rule, automatic", true, false, false],
   ["Per-night seasonal lodging", true, false, false],
   ["Provided-meal deductions", true, false, false],
@@ -150,7 +166,25 @@ export default function Home() {
         <MileageCalculator />
       </Container></section>
 
-      {/* Popular destinations */}
+      {/* Handbooks */}
+      <section className="border-t border-line py-20"><Container>
+        <div className="flex items-end justify-between gap-4">
+          <h2 className="font-display text-2xl font-semibold tracking-tight text-ink sm:text-3xl">Per diem and mileage handbooks</h2>
+          <Link href="/blog" className="shrink-0 text-sm font-medium text-accent hover:underline">All guides →</Link>
+        </div>
+        <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {HUB_GUIDES.map((slug) => getPost(slug)).filter((p): p is NonNullable<ReturnType<typeof getPost>> => Boolean(p)).map((p) => (
+            <li key={p.slug}>
+              <Link href={`/blog/${p.slug}`} className="block h-full rounded-xl border border-accent/30 bg-accent-tint p-4 transition hover:border-accent/60 hover:shadow-sm">
+                <span className="font-display text-base font-semibold text-ink">{p.title}</span>
+                <span className="mt-1 block text-sm text-ink-soft">{p.description}</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </Container></section>
+
+      {/* Popular guides */}
       <section className="border-t border-line py-20"><Container>
         <div className="flex items-end justify-between gap-4">
           <h2 className="font-display text-2xl font-semibold tracking-tight text-ink sm:text-3xl">Popular guides</h2>

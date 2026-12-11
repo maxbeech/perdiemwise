@@ -40,22 +40,22 @@ export const CALCS: Calc[] = [
   {
     slug: "per-diem-calculator",
     tool: "perdiem",
-    title: "Per Diem Calculator (GSA FY2026 rates)",
+    title: "Per Diem Calculator (GSA FY2027 rates)",
     h1: "Per Diem Calculator",
     keyword: "per diem calculator",
     description:
-      "Calculate the total per diem for a business trip using the official GSA FY2026 lodging and M&IE rates, with the 75% first-and-last-day rule applied automatically.",
+      "Calculate the total per diem for a business trip using the official GSA FY2027 lodging and M&IE rates, with the 75% first-and-last-day rule applied automatically.",
     intro:
-      "Pick your destination and travel dates and PerDiemWise totals your lodging and meals & incidentals using the real GSA FY2026 rates — applying the 75% first-and-last-day M&IE rule and the correct nightly lodging cap for each date, broken out day by day.",
+      "Pick your destination and travel dates and PerDiemWise totals your lodging and meals & incidentals using the real GSA FY2027 rates — applying the 75% first-and-last-day M&IE rule and the correct nightly lodging cap for each date, broken out day by day.",
     about: [
-      "Per diem is a fixed daily allowance — separate lodging and meals-and-incidentals (M&IE) figures — paid instead of reimbursing every individual receipt from a business trip. This calculator uses the official GSA FY2026 rate table, covering around 300 higher-cost cities plus the standard CONUS rate ($110 lodging / $68 M&IE) that applies everywhere else.",
+      "Per diem is a fixed daily allowance — separate lodging and meals-and-incidentals (M&IE) figures — paid instead of reimbursing every individual receipt from a business trip. This calculator uses the official GSA FY2027 rate table, covering around 300 higher-cost cities plus the standard CONUS rate ($113 lodging / $68 M&IE for FY2027) that applies everywhere else.",
       "Two rules trip up almost every manual calculation: M&IE is paid at only 75% on your first and last travel day, and seasonal destinations have a different lodging cap for each month. This tool applies both automatically, so a multi-night trip that straddles a season change is totalled correctly without you having to look up two different monthly rates by hand.",
       "For the full mechanics behind the numbers, see [what is per diem?](/blog/what-is-per-diem) and [how to calculate per diem for a business trip](/blog/how-to-calculate-per-diem-for-a-business-trip).",
     ],
     faq: [
-      { q: "Does this calculator use the real GSA rates?", a: "Yes — it uses the official GSA FY2026 lodging and M&IE tables for every listed city, plus the standard CONUS rate for everywhere else." },
+      { q: "Does this calculator use the real GSA rates?", a: "Yes — it uses the official GSA FY2027 lodging and M&IE tables for every listed city, plus the standard CONUS rate for everywhere else." },
       { q: "Does it apply the 75% first-and-last-day rule automatically?", a: "Yes — M&IE is calculated at 75% on your first and last travel day and 100% on full days in between, without you needing to adjust it manually." },
-      { q: "What if my destination isn't a listed GSA city?", a: "The calculator automatically falls back to the standard CONUS rate ($110 lodging / $68 M&IE for FY2026) for any US destination GSA hasn't separately listed." },
+      { q: "What if my destination isn't a listed GSA city?", a: "The calculator automatically falls back to the standard CONUS rate ($113 lodging / $68 M&IE for FY2027) for any US destination GSA hasn't separately listed." },
     ],
   },
   {
@@ -94,7 +94,7 @@ export const CALCS: Calc[] = [
       "This calculator lets you mark which meals were provided on a given day and instantly see the adjusted M&IE total, alongside the reduced 75% rate that applies on your first and last day of travel under the [75% first-and-last-day rule](/blog/gsa-per-diem-first-and-last-day-75-percent-rule).",
     ],
     faq: [
-      { q: "What are the five GSA M&IE tiers?", a: "The FY2026 tiers are $68 (standard rate), $74, $80, $86 and $92 per day, each with its own breakfast/lunch/dinner/incidentals split." },
+      { q: "What are the five GSA M&IE tiers?", a: "The FY2027 tiers (unchanged from FY2026) are $68 (standard rate), $74, $80, $86 and $92 per day, each with its own breakfast/lunch/dinner/incidentals split." },
       { q: "Does this tool deduct provided meals automatically?", a: "Yes — mark which meals were provided free of charge and it deducts the correct published amount for each one, leaving the $5 incidentals portion untouched." },
       { q: "Is the incidentals amount ever removed from the total?", a: "No — the $5 incidentals allowance is retained even when all three meals are provided, since it covers tips and small fees unrelated to food." },
     ],

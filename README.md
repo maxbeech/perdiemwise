@@ -2,20 +2,23 @@
 
 Free **GSA per diem & IRS mileage calculator** — [www.perdiemwise.com](https://www.perdiemwise.com)
 
-PerDiemWise calculates a US business trip's per diem from the **official GSA FY2026
+PerDiemWise calculates a US business trip's per diem from the **official GSA FY2027
 CONUS rates** (lodging + meals & incidentals) with the **75% first-and-last-day rule**
 built in, plus mileage reimbursement at the **2026 IRS standard mileage rates**.
 
 Built by the MaxedLabs Product Factory (Plan 38).
 
 ## Real data, no fabrication
-- **Per diem:** GSA FY2026 CONUS dataset (`lib/gsa-rates.json`) — 298 non-standard cities
-  + the standard rate, retrieved from the GSA per diem API. See `/methodology`.
+- **Per diem:** GSA FY2027 CONUS dataset (`lib/gsa-rates-fy2027.json`) — 297 non-standard
+  listings + the standard rate ($113 lodging, $68 M&IE), pulled from the GSA per diem API on
+  11 Dec 2026. The FY2026 file (`lib/gsa-rates.json`) is kept: the engine prices each night
+  at the rates of the fiscal year it falls in (FY2027 starts 1 Oct 2026). Listings GSA dropped
+  or renamed stay live as legacy pages. See `/methodology`.
 - **Mileage:** 2026 IRS optional standard mileage rates, date-aware across both 2026
   periods — 72.5¢ business / 20.5¢ medical / 14¢ charitable (Jan 1–Jun 30), then
   76¢ / 23.5¢ / 14¢ from Jul 1 after a mid-year IRS adjustment. See
   `IRS_MILEAGE_2026_PERIODS` and `mileageRateForDate()` in `lib/site.ts`.
-- **Blog:** 40 hand-authored SEO posts (`lib/posts.ts`) across Academy/News/Reviews
+- **Blog:** 49 hand-authored SEO posts (40 guides + 9 hub/pillar guides in `lib/pillar-*.ts`, flagged `pillar: true` and linked from home, the blog index and every guide) (`lib/posts.ts`) across Academy/News/Reviews
   categories, each with a featured image (`public/images/blog/`), official source links,
   FAQ/HowTo JSON-LD and internal links — no CMS. The 15-post October campaign is
   guarded by `test/blog-content.test.mts`.
@@ -45,7 +48,7 @@ npm run build   # production build
 ```
 
 ## SEO footprint
-~360 static pages: a per-city per-diem page for each GSA location (`/per-diem/<city-st>`),
+~410 static pages: a per-city per-diem page for each GSA location (`/per-diem/<city-st>`, each with its own computed data: year-on-year change, rank, a priced trip, comparable cities) plus two legacy URLs,
 a hub for each state (`/states/<state>`), three calculators, and the guides. Sitemap,
 robots, JSON-LD and canonical URLs included.
 

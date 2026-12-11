@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { POSTS, getPost, type Block } from "@/lib/posts";
-import { relatedPosts } from "@/lib/related";
+import { hubsFor, relatedPosts } from "@/lib/related";
 import { SITE } from "@/lib/site";
 import { Container, Button, Eyebrow, Badge, Card } from "@/components/ui";
 
@@ -114,7 +114,7 @@ function renderBlock(b: Block, i: number) {
             <tbody>
               {b.rows.map((row, r) => (
                 <tr key={r} className="border-t border-line">
-                  {row.map((cell, c) => <td key={c} className="px-4 py-2 text-ink-soft">{cell}</td>)}
+                  {row.map((cell, c) => <td key={c} className="px-4 py-2 text-ink-soft">{renderInline(cell)}</td>)}
                 </tr>
               ))}
             </tbody>
@@ -156,7 +156,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
       headline: p.title,
       description: p.description,
       datePublished: p.date,
-      dateModified: p.date,
+      dateModified: p.updated ?? p.date,
       image: imageUrl,
       // Match the visible byline (author), not the site name, so the schema agrees with the page.
       author: { "@type": "Organization", name: author, url: SITE.url },
@@ -255,6 +255,23 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
             {p.supportingKeywords.slice(0, 8).map((k) => <Badge key={k} tone="ink">{k}</Badge>)}
           </div>
         )}
+
+        {(() => {
+          const hubs = p.pillar ? [] : hubsFor(p.slug);
+          return hubs.length > 0 ? (
+            <section className="mt-12 rounded-2xl border border-accent/30 bg-accent-tint p-5" aria-labelledby="hubs-heading">
+              <h2 id="hubs-heading" className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-accent-dark">Start here: hub guides</h2>
+              <ul className="mt-3 space-y-2 text-sm">
+                {hubs.map((h) => (
+                  <li key={h.slug}>
+                    <Link href={`/blog/${h.slug}`} className="font-medium text-accent-dark underline decoration-accent/40 underline-offset-2 hover:decoration-accent">{h.title}</Link>
+                    <span className="text-ink-soft"> — {h.description}</span>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ) : null;
+        })()}
 
         <section className="mt-12 border-t border-line pt-6" aria-labelledby="related-heading">
           <h2 id="related-heading" className="font-display text-xl font-semibold text-ink">Related guides</h2>
