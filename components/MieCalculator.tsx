@@ -26,7 +26,7 @@ export default function MieCalculator() {
     <div className="overflow-hidden rounded-2xl border border-line bg-surface shadow-[0_1px_0_rgba(0,0,0,0.02),0_24px_60px_-30px_rgba(24,23,18,0.25)]">
       <div className="flex items-center justify-between border-b border-line bg-paper-2/40 px-5 py-3">
         <span className="font-mono text-xs uppercase tracking-[0.14em] text-muted">Meals &amp; incidentals</span>
-        <span className="font-mono text-xs text-muted">GSA FY2026</span>
+        <span className="font-mono text-xs text-muted">GSA FY2027</span>
       </div>
       <div className="p-5">
         <label className="mb-1.5 block text-sm font-medium text-ink-soft">Destination</label>

@@ -1,5 +1,26 @@
 # Changelog
 
+## 2026-12-11 — Page-family rework, FY2027 rates, nine hub guides
+
+### Fixed
+- The site was still serving FY2026 rates ($110 lodging) after the federal year changed on 1 October 2026. All 297 city pages, 51 state pages and the calculators now use the official GSA FY2027 data ($113 lodging, $68 M&IE). Trips dated before 1 October 2026 still price at FY2026 rates; a trip across the boundary is billed night by night.
+- The truck driver calculator threw an error for any trip after 30 September 2026. It now covers to 30 September 2027 under IRS Notice 2026-60 (rates unchanged at $80 and $86).
+- Sitemap `lastModified` was the build time for every URL; it now uses real dates.
+
+### Changed
+- City pages (`/per-diem/[city]`) rewritten around data that differs per city: FY2026 to FY2027 change by month, national rank, a priced three-night trip, comparable cities, M&IE tier and five FAQs using that city's numbers. About 875 to 1,090 words each, up from about 430 to 540.
+- State pages carry a peak-versus-FY2026 column, summary paragraphs and a year-on-year FAQ.
+- Titles and descriptions rewritten for pages with many impressions and few clicks: home, San Francisco, city and state templates, and eleven blog posts. `per-diem-rates-2026-conus-table` gains an FY2027 update note.
+- Home, the blog index and llms.txt link to the hub guides; every non-hub guide shows a "Start here" box of hubs.
+- `docs/seo_geo_content_plan.md` refreshed with December 2026 Keyword Planner and Search Console data.
+
+### Added
+- Nine hub guides (`lib/pillar-handbooks-a.ts`, `lib/pillar-handbooks-b.ts`, `lib/pillar-data-guides.ts`): per diem handbook, mileage reimbursement handbook, employer travel reimbursement handbook, per diem by job, per diem mileage rate 2026-2027, and four FY2027 data guides (what changed, highest cities, rates by state, seasonal rates) with Unsplash images.
+- `lib/location-insights.ts` (rank, season shape, year-on-year change, priced trips), `lib/gsa-rates-fy2027.json`, `lib/pillar-images.ts`.
+- Legacy pages for the dropped Allentown listing and the renamed Oak Brook Terrace listing (kept live, self-canonical).
+- `docs/page-family-audit-2026-12-11.md`: family inventory with Search Console evidence and a proposed (not applied) noindex and redirect list.
+- `test/pillars.test.mts` (in `npm test`): pillar rules, link integrity, FY2027 data checks and the 1 October boundary.
+
 
 ## 2026-12-10
 

@@ -28,7 +28,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/pricing" },
 };
 
-const FREE = ["GSA FY2026 per diem trip calculator", "2026 IRS mileage reimbursement calculator", "Provided-meal deductions & the 75% rule", "Per diem rates for every GSA city & state", "Save & reuse trips on this device", "Copy-ready itemised breakdowns"];
+const FREE = ["GSA FY2027 per diem trip calculator", "2026 IRS mileage reimbursement calculator", "Provided-meal deductions & the 75% rule", "Per diem rates for every GSA city & state", "Save & reuse trips on this device", "Copy-ready itemised breakdowns"];
 const PRO = ["Everything in Free", "Cloud-synced trips across your devices", "Running-year totals as you log", "IRS/GSA-compliant expense-report PDF", "Mileage-log & driver tax records", "Batch multiple trips into one report", "CSV / spreadsheet export", "Priority email support"];
 
 function Check() {

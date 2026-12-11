@@ -67,7 +67,7 @@ export default function TruckDriverCalculator() {
             <div className="mt-4 flex items-center justify-between border-t border-line pt-4"><span className="font-mono text-xs uppercase tracking-[0.14em] text-muted">Pro tax-year log</span><SaveToAccountButton buildTrip={buildCloudTrip} /></div>
           </div>
         ) : null}
-        <p className="mt-4 text-xs leading-relaxed text-muted">Verified source: <a href={TRANSPORTATION_PER_DIEM.source} target="_blank" rel="noreferrer" className="text-accent underline">IRS Notice 2025-54</a>. The special rate is $80 CONUS / $86 OCONUS, effective October 1, 2025 through September 30, 2026. Keep your own qualifying-day records and consult a tax professional.</p>
+        <p className="mt-4 text-xs leading-relaxed text-muted">Verified source: <a href={TRANSPORTATION_PER_DIEM.source} target="_blank" rel="noreferrer" className="text-accent underline">IRS Notice 2026-60</a> (it keeps the $80 and $86 rates from Notice 2025-54). The special rate is $80 CONUS / $86 OCONUS for travel from October 1, 2025 (Notice 2025-54) and unchanged from October 1, 2026 (Notice 2026-60). Keep your own qualifying-day records and consult a tax professional.</p>
       </div>
     </div>
   );

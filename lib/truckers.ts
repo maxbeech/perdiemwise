@@ -4,12 +4,15 @@
 
 export const TRANSPORTATION_PER_DIEM = {
   effectiveFrom: "2025-10-01",
-  effectiveThrough: "2026-09-30",
+  // Notice 2025-54 set $80 / $86 for 1 Oct 2025 to 30 Sep 2026; Notice 2026-60 kept the
+  // same $80 / $86 for travel from 1 Oct 2026, so one verified span covers both.
+  effectiveThrough: "2027-09-30",
   conus: 80,
   oconus: 86,
   deductionRate: 0.8,
   incidentalOnly: 5,
-  source: "https://www.irs.gov/pub/irs-drop/n-25-54.pdf",
+  source: "https://www.irs.gov/pub/irs-drop/n-26-60.pdf",
+  priorSource: "https://www.irs.gov/pub/irs-drop/n-25-54.pdf",
 } as const;
 
 export type TransportationRegion = "conus" | "oconus";

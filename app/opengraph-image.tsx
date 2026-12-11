@@ -15,10 +15,10 @@ export default function OG() {
         </div>
         <div style={{ display: "flex", flexDirection: "column" }}>
           <div style={{ display: "flex", fontSize: 68, fontWeight: 700, color: "#181712", lineHeight: 1.05, maxWidth: 1000, letterSpacing: "-0.02em" }}>Per diem &amp; mileage, calculated correctly.</div>
-          <div style={{ display: "flex", marginTop: 22, fontSize: 27, color: "#6f6a5c", maxWidth: 940 }}>Official GSA FY2026 &amp; IRS 2026 rates · the 75% first-and-last-day rule built in.</div>
+          <div style={{ display: "flex", marginTop: 22, fontSize: 27, color: "#6f6a5c", maxWidth: 940 }}>Official GSA FY2027 &amp; IRS 2026 rates · the 75% first-and-last-day rule built in.</div>
         </div>
         <div style={{ display: "flex", gap: 28, fontSize: 20, color: "#6f6a5c" }}>
-          <span>298 GSA cities</span><span>·</span><span>50 states + DC</span><span>·</span><span>Free to use</span>
+          <span>297 GSA locations</span><span>·</span><span>50 states + DC</span><span>·</span><span>Free to use</span>
         </div>
       </div>
     ),

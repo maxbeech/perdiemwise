@@ -1,9 +1,13 @@
 import {
-  STANDARD_LODGING,
   STANDARD_MIE,
   firstLastForMie,
+  fiscalYearOfDate,
+  getLegacyLocation,
   getLocation,
+  getLocationForFiscalYear,
   mieAfterMeals,
+  renamedTo,
+  standardRateForFiscalYear,
   tierForMie,
   type GsaLocation,
   type ProvidedMeals,
@@ -20,8 +24,11 @@ export const MAX_TRIP_DAYS = 366;
 //   • Lodging is paid per night (one night per overnight stay), capped at that
 //     location's nightly lodging rate for the month the night falls in.
 //   • A location not separately listed by GSA uses the standard CONUS rate.
-// All numbers come from lib/gsa-rates.json (real GSA FY2026 data); nothing here
-// is fabricated. See /methodology.
+//   • Each night is priced at the rates of the federal fiscal year it falls in
+//     (FY2026 to 30 Sep 2026, FY2027 from 1 Oct 2026), so a trip that crosses
+//     1 October is billed correctly on both sides.
+// All numbers come from lib/gsa-rates.json (FY2026) and lib/gsa-rates-fy2027.json
+// (real GSA data); nothing here is fabricated. See /methodology.
 
 export type DayType = "first" | "full" | "last" | "single";
 
@@ -79,7 +86,7 @@ export function resolveLocation(slug: string | null): {
   resolved: ResolvedLocation;
   raw: GsaLocation | null;
 } {
-  const raw = slug ? getLocation(slug) : null;
+  const raw = slug ? (getLocation(slug) ?? renamedTo(slug) ?? getLegacyLocation(slug)) : null;
   if (!raw) {
     return {
       resolved: {
@@ -104,10 +111,18 @@ export function resolveLocation(slug: string | null): {
   };
 }
 
-/** Nightly lodging cap for a given date at a location (or standard CONUS). */
+/**
+ * Nightly lodging cap for a given date at a location (or standard CONUS), taken
+ * from the fiscal year that date falls in. `raw` supplies the slug; a location
+ * GSA did not list in that fiscal year is billed at that year's standard rate.
+ */
 export function lodgingForNight(raw: GsaLocation | null, date: Date): number {
-  if (!raw) return STANDARD_LODGING;
-  return raw.lodging[date.getUTCMonth()] ?? STANDARD_LODGING;
+  const fy = fiscalYearOfDate(date);
+  const standard = standardRateForFiscalYear(fy).lodging;
+  if (!raw) return standard;
+  const listed = getLocationForFiscalYear(raw.slug, fy);
+  if (!listed) return standard;
+  return listed.lodging[date.getUTCMonth()] ?? standard;
 }
 
 export interface TripInput {

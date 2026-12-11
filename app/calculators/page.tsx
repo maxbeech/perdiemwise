@@ -17,7 +17,7 @@ export default function CalculatorsIndex() {
         Calculators
       </h1>
       <p className="mt-3 max-w-2xl text-ink-soft">
-        Free, accurate tools built on the official GSA FY2026 per diem rates and the 2026 IRS mileage rates.
+        Free, accurate tools built on the official GSA FY2027 per diem rates and the 2026 IRS mileage rates.
       </p>
       <div className="mt-10 grid gap-4 sm:grid-cols-3">
         {CALCS.map((c) => (

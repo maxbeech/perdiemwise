@@ -6,7 +6,7 @@ import { Container, Eyebrow } from "@/components/ui";
 
 export const metadata: Metadata = {
   title: "Methodology & Data Sources",
-  description: "Where PerDiemWise's per diem and mileage figures come from — the official GSA FY2026 CONUS rates and the 2026 IRS standard mileage rates — and exactly how each calculation is made.",
+  description: "Where PerDiemWise's per diem and mileage figures come from — the official GSA FY2027 CONUS rates (with FY2026 kept for trips before 1 October 2026) and the 2026 IRS standard mileage rates — and exactly how each calculation is made.",
   alternates: { canonical: "/methodology" },
 };
 
@@ -53,7 +53,7 @@ export default function Methodology() {
             <li>A same-day trip with no overnight uses the 75% M&amp;IE amount and no lodging.</li>
           </ul>
 
-          <h3 className="mt-8 font-display text-lg font-semibold text-ink">FY2026 M&amp;IE tiers</h3>
+          <h3 className="mt-8 font-display text-lg font-semibold text-ink">FY2027 M&amp;IE tiers (unchanged from FY2026)</h3>
           <div className="mt-3 overflow-hidden rounded-xl border border-line">
             <table className="w-full text-sm">
               <thead className="bg-paper-2/50">

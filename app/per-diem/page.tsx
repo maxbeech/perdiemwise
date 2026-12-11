@@ -5,8 +5,8 @@ import { US_STATES, stateName } from "@/lib/states";
 import { Container, Eyebrow } from "@/components/ui";
 
 export const metadata: Metadata = {
-  title: "GSA Per Diem Rates by City (FY2026)",
-  description: "Browse the official FY2026 GSA per diem rates for every non-standard CONUS city — lodging and meals & incidentals — and calculate a trip in one click.",
+  title: "GSA Per Diem Rates by City (FY2027)",
+  description: "Browse the official FY2027 GSA per diem rates for every non-standard CONUS city — lodging and meals & incidentals — and calculate a trip in one click.",
   alternates: { canonical: "/per-diem" },
 };
 
@@ -26,8 +26,8 @@ export default function PerDiemIndex() {
         GSA per diem rates by city
       </h1>
       <p className="mt-3 max-w-2xl text-ink-soft">
-        The {LOCATIONS.length} CONUS cities and counties with their own FY2026 GSA rate. Anywhere not listed
-        uses the standard rate ($110 lodging / $68 M&amp;IE). Pick a city for its monthly lodging caps and a trip calculator.
+        The {LOCATIONS.length} CONUS cities and counties with their own FY2027 GSA rate. Anywhere not listed
+        uses the standard rate ($113 lodging / $68 M&amp;IE). Pick a city for its monthly lodging caps and a trip calculator.
       </p>
 
       <div className="mt-10 space-y-10">

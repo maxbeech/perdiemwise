@@ -30,7 +30,7 @@ export default function CityCombobox({
 
   const items = useMemo<Item[]>(() => {
     const q = query.trim().toLowerCase();
-    const std: Item = { loc: null, label: "Standard CONUS rate", sub: "$110 + $68" };
+    const std: Item = { loc: null, label: "Standard CONUS rate", sub: "$113 + $68" };
     const matched = (q
       ? LOCATIONS.filter((l) => `${l.city} ${l.state} ${l.county ?? ""}`.toLowerCase().includes(q))
       : LOCATIONS
