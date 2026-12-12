@@ -76,9 +76,9 @@ function Header() {
 
 function Footer() {
   const cols = [
-    { h: "Calculators", links: [["/calculators/per-diem-calculator", "Per diem calculator"], ["/calculators/mileage-reimbursement-calculator", "Mileage calculator"], ["/calculators/meals-and-incidentals-calculator", "M&IE calculator"]] },
+    { h: "Calculators", links: [["/calculators/per-diem-calculator", "Per diem calculator"], ["/calculators/mileage-reimbursement-calculator", "Mileage calculator"], ["/calculators/meals-and-incidentals-calculator", "M&IE calculator"], ["/calculators/truck-driver-per-diem-calculator", "Truck driver calculator"], ["/calculators", "All calculators"]] },
     { h: "Rates", links: [["/per-diem", "Rates by city"], ["/states", "Rates by state"], ["/methodology", "Methodology & sources"]] },
-    { h: "Company", links: [["/blog", "Guides"], ["/pricing", "Pricing"], [`mailto:${SITE.email}`, "Contact"]], extra: true },
+    { h: "Company", links: [["/blog", "Guides"], ["/for/truck-drivers", "For truck drivers"], ["/for/bookkeepers", "For bookkeepers"], ["/pricing", "Pricing"], [`mailto:${SITE.email}`, "Contact"]], extra: true },
   ];
   return (
     <footer className="mt-24 border-t border-line bg-paper-2/60">

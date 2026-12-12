@@ -21,10 +21,14 @@
 - `docs/page-family-audit-2026-12-11.md`: family inventory with Search Console evidence and a proposed (not applied) noindex and redirect list.
 - `test/pillars.test.mts` (in `npm test`): pillar rules, link integrity, FY2027 data checks and the 1 October boundary.
 
-
 ## 2026-12-10
 
 - Sentry logs quota: the console integration now forwards only `warn` and `error` to Sentry logs. `log` and `info` lines stay in the host logs. The previous setting sent every console line, which used up the shared monthly logs allowance.
+
+## [Unreleased] — 2026-12-09 — Guide: IRS per diem rates
+
+### Added
+- `irs-per-diem-rates-explained`: explains that GSA, not the IRS, sets ordinary per diem rates, the FY2027 standard CONUS figures from 1 October 2026, the high-low figures in IRS Notice 2026-60, and a worked four-night trip.
 
 ## [Unreleased] — 2026-12-01 — Journey analytics instrumentation
 
