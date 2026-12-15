@@ -3014,6 +3014,12 @@ const WEEK4_POSTS: Post[] = [
     category: "News",
     date: "2026-11-02",
     readMins: 8,
+    featuredImage: {
+      src: "/images/blog/2026-irs-standard-mileage-rate.jpg",
+      alt: "A car's odometer and dashboard while driving, representing the GSA mileage rate of 72.5 and 76 cents in 2026",
+      credit: "Photo by Luke Miller on Pexels",
+      creditUrl: "https://www.pexels.com/@bylukemiller",
+    },
     body: [
       { type: "p", text: "If you search for the GSA mileage rate in 2026, you are almost certainly asking what a federal employee is paid per mile for driving their own car on official business. The answer is the IRS standard business mileage rate: 72.5 cents per mile for travel before 1 July 2026, and 76 cents per mile for travel from 1 July onward. GSA sets its privately owned vehicle (POV) rate to match the IRS figure, so the two numbers move together." },
       { type: "callout", title: "TL;DR", text: "The GSA mileage rate for official car travel in 2026 follows the IRS standard business rate. It is 72.5 cents per mile for travel up to 30 June and 76 cents per mile from 1 July. Price each trip by the date it was driven, not the date the claim is filed." },
@@ -3099,6 +3105,12 @@ const WEEK5_POSTS: Post[] = [
     category: "Academy",
     date: "2026-11-10",
     readMins: 7,
+    featuredImage: {
+      src: "/images/blog/irs-accountable-plan-travel-expenses.jpg",
+      alt: "A person sorting documents into folders, representing the accountable plan rules for a car allowance versus mileage reimbursement",
+      credit: "Photo by cottonbro studio on Pexels",
+      creditUrl: "https://www.pexels.com/@cottonbro",
+    },
     body: [
       { type: "p", text: "An IRS car allowance is a fixed amount an employer pays each month towards the cost of an employee's car, usually written into the contract or a benefits policy. The question most people search for is whether that money is taxable. For a flat allowance that does not depend on the miles driven for work, the answer is generally yes: it is treated as taxable wages. A per-mile reimbursement at the IRS business rate can be paid tax-free under an accountable plan, but only when the miles are properly recorded." },
       { type: "callout", title: "TL;DR", text: "A fixed monthly car allowance is generally taxable wages, whatever the miles. Reimbursing business miles at the IRS standard business rate, 72.5 cents per mile before 1 July 2026 and 76 cents from 1 July, can be tax-free under an accountable plan with a mileage log. Price the two options side by side before choosing." },
@@ -3190,6 +3202,12 @@ const WEEK6_POSTS: Post[] = [
     category: "Academy",
     date: "2026-11-16",
     readMins: 7,
+    featuredImage: {
+      src: "/images/blog/travel-expense-reimbursement-guide.jpg",
+      alt: "Travellers with luggage in a busy airport terminal, representing a travel voucher and the receipts it needs",
+      credit: "Photo by Magic K on Pexels",
+      creditUrl: "https://www.pexels.com/@magic-k-24827758",
+    },
     body: [
       { type: "p", text: "A travel voucher is the claim you file after a trip to get back the money you spent on it. For US federal travellers it is the government's form for itemising travel costs, and it sets out what can be claimed and what proof must be attached. Private employers usually run their own version, but the same questions decide whether a payment is reimbursed and whether it stays tax-free. This guide covers what a voucher needs, how the receipt rule works, and how to total a trip that includes mileage from two different IRS rate periods." },
       { type: "callout", title: "TL;DR", text: "A travel voucher lists each cost by date and purpose, with a receipt for lodging and for any other expense of $75 or more. Mileage is priced at the IRS business rate for the date each trip was driven, so a trip that straddles 1 July 2026 uses 72.5 cents on one side and 76 cents on the other. Total the lines once, then check the total against the receipts before you submit." },
@@ -3298,6 +3316,12 @@ const WEEK7_POSTS: Post[] = [
     category: "Academy",
     date: "2026-11-24",
     readMins: 7,
+    featuredImage: {
+      src: "/images/blog/expense-report-software-compared.jpg",
+      alt: "A businessman reviewing expense documents at a desk, representing how to build an expense report line by line",
+      credit: "Photo by RDNE Stock project on Pexels",
+      creditUrl: "https://www.pexels.com/@rdne",
+    },
     body: [
       { type: "p", text: "An expense report is the document that turns a month of spending into a claim your employer can check and pay. It groups costs by date and purpose, attaches the proof for each one, and ends with a single net figure. Done well it takes an hour and rarely comes back. Done badly it sits in an approver's queue for weeks while someone chases a missing receipt. This guide sets out the lines a report needs, the receipt rule, and a worked example that totals a quarter of business driving, receipts and an advance." },
       { type: "callout", title: "TL;DR", text: "An expense report lists each cost on its own line with the date, the business purpose and the proof. Mileage is priced trip by trip at the IRS business rate for that date, which was 72.5 cents per mile from 1 January to 30 June 2026. Receipts support every paid line, any advance is deducted, and the net is what you claim." },
@@ -3399,6 +3423,12 @@ const WEEK8_POSTS: Post[] = [
     category: "Academy",
     date: "2026-12-09",
     readMins: 7,
+    featuredImage: {
+      src: "/images/blog/gsa-per-diem-rates-explained.jpg",
+      alt: "Hotel building representing which IRS and GSA per diem rate applies to a business trip",
+      credit: "Photo by hatice on Pexels",
+      creditUrl: "https://www.pexels.com/@hatice-159587543",
+    },
     body: [
       { type: "p", text: "Search for irs per diem and you will find a rate table, a tax page and a notice number, often on the same screen. The short answer is that the IRS does not publish a per diem table for ordinary travel. The figures come from the General Services Administration, and the IRS decides only when an employer may use a different, optional method and which places count as expensive. This guide explains which figure applies to a trip, uses the rates in force from 1 October 2026, and works one four-night trip through both routes so the difference shows up in dollars of expense rather than in the abstract." },
       { type: "callout", title: "TL;DR", text: "The IRS does not set per diem rates for ordinary travel: GSA does. The IRS publishes the optional high-low rates and the list of high-cost localities by notice. For FY2027 the standard CONUS rate is $113 for lodging and $68 for meals and incidental expenses, a full day of $181. IRS Notice 2026-60 sets the high-low figures for travel on or after 1 October 2026." },

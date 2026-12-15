@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-15 — On-page fixes: featured images
+
+### Fixed
+- Five guides had no featured image while 49 of 54 posts do: expense report, GSA mileage rate 2026, IRS car allowance, IRS per diem rates explained and travel voucher. Each now carries a featuredImage with a keyword-bearing alt, reusing an image already in `public/images/blog/` with its existing Pexels credit.
+
 ## 2026-12-11 — Page-family rework, FY2027 rates, nine hub guides
 
 ### Fixed
