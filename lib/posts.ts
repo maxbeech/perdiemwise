@@ -3485,6 +3485,94 @@ const WEEK8_POSTS: Post[] = [
 
 POSTS.push(...WEEK8_POSTS);
 
+// Week 9: city-level answer for a named searcher ('san diego per diem').
+// Worked numbers come from lib/gsa-rates-fy2027.json (GSA FY2027 API data).
+const WEEK9_POSTS: Post[] = [
+  {
+    slug: "san-diego-per-diem-rates-fy2027",
+    title: "San Diego Per Diem Rates FY2027: Monthly Lodging Caps",
+    description:
+      "San Diego per diem for FY2027 is $208 a night in most months and $249 in June and July, with $86 M&IE. Worked trip examples included.",
+    keyword: "san diego per diem",
+    supportingKeywords: [
+      "san diego per diem rate",
+      "san diego per diem 2027",
+      "san diego gsa per diem",
+      "san diego lodging per diem",
+      "san diego per diem by month",
+      "san diego hotel per diem",
+      "per diem san diego ca",
+      "san diego per diem rates 2027",
+    ],
+    longTailPhrases: [
+      "how much is per diem in san diego",
+      "san diego per diem june",
+      "san diego per diem for a five night trip",
+    ],
+    category: "Academy",
+    date: "2026-12-15",
+    readMins: 7,
+    body: [
+      { type: "p", text: "If you are booking a business trip to San Diego, the per diem figure you need is not one number. GSA sets a lodging cap for each month, and in the FY2027 schedule San Diego is at $208 a night for most of the year and $249 a night in June and July. The meals and incidental expenses (M&IE) rate is $86 a day all year. This guide gives those figures, works out what they mean for a real trip, and shows how to check the rate for your own dates." },
+      { type: "callout", title: "TL;DR", text: "San Diego per diem for FY2027 (1 October 2026 to 30 September 2027) is $208 lodging a night from January to May and August to December, and $249 in June and July. M&IE is $86 a full day, so a full day is $294 in most months and $335 in June and July. Lodging is paid for each night stayed; M&IE is paid per day, with 75% on the first and last day of travel." },
+      { type: "h2", text: "San Diego per diem rates by month" },
+      { type: "p", text: "San Diego is one of the 151 of 297 FY2027 listings whose lodging cap changes through the year. The schedule for this city is:" },
+      { type: "ul", items: [
+        "January to May and August to December: $208 lodging per night, $86 M&IE per full day",
+        "June and July: $249 lodging per night, $86 M&IE per full day",
+      ] },
+      { type: "p", text: "The M&IE rate does not change with the season. Only the lodging cap moves, so the seasonal difference on any trip comes from the nights, not the days." },
+      { type: "h2", text: "Worked example: five nights in June against five in March" },
+      { type: "p", text: "Take a five-night trip with travel on the first and last day, so there are six calendar days and four full days in between. Compare a June 2027 trip with a March 2027 trip of the same length. Lodging is counted per night at the cap for the month that night falls in. M&IE is counted per day, with 75% on the first and last day." },
+      { type: "table", caption: "San Diego per diem for a five-night trip, FY2027 caps", headers: ["Item", "June 2027 trip", "March 2027 trip"], rows: [
+        ["Lodging, five nights", "5 × $249 = $1,245", "5 × $208 = $1,040"],
+        ["M&IE, four full days", "4 × $86 = $344", "4 × $86 = $344"],
+        ["M&IE, first and last day", "2 × (75% of $86) = $129", "2 × (75% of $86) = $129"],
+        ["Total per diem", "$1,718", "$1,513"],
+      ] },
+      { type: "p", text: "The June trip carries $205 more per diem. The whole gap is lodging: five nights at $41 more each. The meals side is identical in both months, so a traveller who books a June trip should expect the difference to show up in the hotel line, not in the meals allowance." },
+      { type: "h2", text: "How a trip that crosses a month is counted" },
+      { type: "p", text: "Per diem is applied night by night, not to the trip as a whole. Take a trip from 29 May to 2 June 2027. It has four nights: 29, 30 and 31 May, and 1 June. The first three nights use the May cap of $208 and the last night uses the June cap of $249. Lodging is therefore 3 × $208 + $249 = $873. The M&IE is still counted per day, so the days are not split by month. This is why a trip that straddles June or July should be costed night by night rather than at a single monthly rate." },
+      { type: "h2", text: "What the 75% rule does to the first and last day" },
+      { type: "p", text: "On the first and last day of travel, the M&IE allowance is 75% of the daily rate, which is $64.50 for San Diego in FY2027. Lodging is not reduced on those days; it is paid for each night actually spent. The reduction applies only to the meals allowance. The same rule applies to every city, so the San Diego figure is simply $86 with the 75% applied. For a fuller explanation, see [the 75% first-and-last-day rule](/blog/gsa-per-diem-first-and-last-day-75-percent-rule)." },
+      { type: "h2", text: "What the lodging cap is, and what it is not" },
+      { type: "p", text: "The lodging figure is a ceiling on the per diem payment, not a price a hotel has agreed to charge. A traveller who stays somewhere that costs $260 on a June night is not paid more than $249 for that night under per diem. The cap also says nothing about whether a particular hotel is available at that price, so the per diem is a planning figure for the budget rather than a booking rate." },
+      { type: "p", text: "The M&IE figure is a flat daily allowance. It is paid whether the traveller spends the full $86 or less, and it is not reduced for a meal provided by a client or conference. Whether a provided meal reduces the allowance depends on the employer's policy and the rules for the trip, so check the policy before booking. [Are provided meals deducted from per diem?](/blog/are-provided-meals-deducted-from-per-diem) covers that question in full." },
+      { type: "h2", text: "How San Diego compares with nearby cities" },
+      { type: "p", text: "San Diego's $249 peak places it 37th of the 297 listings in our FY2027 data, ranked by peak lodging cap. Its meals rate matches Los Angeles and is below San Francisco:" },
+      { type: "ul", items: [
+        "Los Angeles: $199 lodging in every month, $86 M&IE, so five nights cost $995 in lodging with no seasonal change",
+        "San Francisco: $232 to $325 lodging, peaking in January to March, with $92 M&IE",
+        "Orlando: $178 lodging in January to March, $145 in the other nine months, with $80 M&IE",
+      ] },
+      { type: "p", text: "The three comparisons show that the seasonal pattern is not the same everywhere. San Diego has a short summer peak; Orlando has a winter peak; Los Angeles has no peak at all. For a traveller choosing between cities, the lodging gap in June is what matters, and it is $249 against $199 in Los Angeles." },
+      { type: "h2", text: "Who uses these figures" },
+      { type: "p", text: "Federal employees on official travel, contractors reimbursed under federal rules and private employers whose travel policy follows the GSA rates all use the same caps. For the expense report, the monthly figure is the number that goes in each line, which is why the trip record should show the dates of each night. A trip that a company books a month ahead should be checked against the month of each night, not the month of booking." },
+      { type: "h2", text: "How to check the rate for your own dates" },
+      { type: "ul", items: [
+        "Open the [San Diego per diem page](/per-diem/san-diego-ca) for the month-by-month schedule for this city.",
+        "Run the trip through the [per diem calculator](/calculators/per-diem-calculator), which applies the cap for each night.",
+        "Confirm the figure on the official GSA per diem rates page before you file a voucher, because the caps can change with each fiscal year.",
+      ] },
+      { type: "p", text: "For the wider picture across the state, the [per diem rates by state guide](/blog/per-diem-rates-by-state-fy2027) lists every state's standard and seasonal figures. If you want to see which months are peak for other cities, the [seasonal per diem rates guide](/blog/seasonal-per-diem-rates-fy2027) covers the pattern." },
+      { type: "faq", items: [
+        { q: "What is the per diem for San Diego in 2027?", a: "For FY2027 (1 October 2026 to 30 September 2027), San Diego lodging is $208 a night in most months and $249 a night in June and July. M&IE is $86 a full day all year." },
+        { q: "Is San Diego per diem higher in summer?", a: "Yes, but only the lodging cap changes. June and July are $249 a night, against $208 in the other months. The M&IE rate stays at $86." },
+        { q: "How is per diem calculated for the first and last day of a trip?", a: "The M&IE allowance on the first and last day is 75% of the daily rate, so $64.50 in San Diego. Lodging is paid for each night actually stayed." },
+        { q: "Which month's cap applies to a night that crosses two months?", a: "The cap for the month the night falls in. A night on 1 June uses the June cap, even if the trip started in May." },
+      ] },
+    ],
+    sources: [
+      { label: "GSA per diem rates", url: "https://www.gsa.gov/travel/plan-book/per-diem-rates" },
+      { label: "GSA FY 2027 per diem highlights", url: "https://www.gsa.gov/system/files/FY2027perdiemhighlights.docx" },
+      { label: "IRS Publication 463: Travel, Gift, and Car Expenses", url: "https://www.irs.gov/publications/p463" },
+      { label: "Engine: San Diego per diem rates 2027 (third-party cross-check)", url: "https://engine.com/blog/san-diego-per-diem-rates" },
+    ],
+  },
+];
+
+POSTS.push(...WEEK9_POSTS);
+
 // Hub / pillar guides (written separately, see lib/pillar-*.ts). Marked as
 // pillars so the blog index, home page and every other guide link up to them.
 POSTS.push(
