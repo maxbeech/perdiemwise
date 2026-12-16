@@ -13,6 +13,11 @@
 - `/per-diem/oak-brook-terrace-il` now 301s to `/per-diem/oakbrook-terrace-il` and `/per-diem/allentown-easton-bethlehem-pa` 301s to `/states/pennsylvania`. Rules live once in `lib/redirects.ts` and are served by `next.config.ts`. Both slugs left the sitemap and static params, the legacy page component was removed, and the FY2027 changes guide now links to the destinations. New `test/redirects.test.mts`.
 - Not applied (marked hold in the audit): the 18 flat-rate noindex candidates (review March 2027) and the review-only items.
 
+## 2026-12-16 — Calculator entry above the fold on guides
+
+### Changed
+- Guides are where most visitors land, but the only calculator box sat after "Related guides" at the foot of each page. Over the last 28 days about 3% of the 495 visitors completed a calculation, down from about 4% in the 28 days before. Every guide now shows a "Work out your own trip" entry linking to the free per diem calculator directly under the byline, before the featured image and contents. Covered by `test/blog-calculator-entry.test.mts`.
+
 ## 2026-12-15 — On-page fixes: featured images
 
 ### Fixed
