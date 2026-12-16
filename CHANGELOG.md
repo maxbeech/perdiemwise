@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-16 — Per diem index shows lodging and a method note
+
+### Changed
+- The `/per-diem` index promised lodging and meals rates but listed only each city's M&IE. Each entry now shows the nightly lodging cap (the monthly low–high where it varies, e.g. Gulf Shores $144–$221) beside M&IE, and the intro links the per diem calculator and the methodology page. Labels come from `lodgingRangeLabel()` in `lib/location-insights.ts`, covered by `test/per-diem-index.test.mts`.
+
 ## 2026-12-16 — Calculator entry above the fold on guides
 
 ### Changed

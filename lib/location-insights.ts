@@ -27,6 +27,12 @@ export function peakOf(l: GsaLocation): number {
 export function lowOf(l: GsaLocation): number {
   return Math.min(...l.lodging);
 }
+/** Lodging label for the city index: the single monthly cap, or the year's low–high range (e.g. "$144–$221"). */
+export function lodgingRangeLabel(l: GsaLocation): string {
+  const lo = lowOf(l);
+  const hi = peakOf(l);
+  return lo === hi ? `$${lo}` : `$${lo}–$${hi}`;
+}
 /** Day-weighted average nightly lodging cap across the fiscal year. */
 export function averageNightly(l: GsaLocation): number {
   const total = l.lodging.reduce((s, v, i) => s + v * DAYS_IN_MONTH[i], 0);
