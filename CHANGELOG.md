@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-16 — Calculator entry above the fold on guides
+
+### Changed
+- Guides are where most visitors land, but the only calculator box sat after "Related guides" at the foot of each page. Over the last 28 days about 3% of the 495 visitors completed a calculation, down from about 4% in the 28 days before. Every guide now shows a "Work out your own trip" entry linking to the free per diem calculator directly under the byline, before the featured image and contents. Covered by `test/blog-calculator-entry.test.mts`.
+
 ## 2026-12-15 — On-page fixes: featured images
 
 ### Fixed

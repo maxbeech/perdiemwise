@@ -206,6 +206,13 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
           <span>{p.readMins} min read</span>
         </div>
 
+        {/* Calculator entry above the fold. Most visitors land on a guide; the only calculator box used to sit
+            after "Related guides" at the foot of the page, which few readers reach. See test/blog-calculator-entry.test.mts. */}
+        <aside aria-label="Calculate your own trip" className="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-accent/30 bg-accent-tint p-4">
+          <p className="text-sm text-ink-soft"><span className="font-semibold text-ink">Work out your own trip.</span> The free GSA per diem calculator needs only the city and dates.</p>
+          <Button href="/calculators/per-diem-calculator" size="sm">Open the calculator</Button>
+        </aside>
+
         {p.featuredImage && (
           <div className="relative mt-8 aspect-[16/9] w-full overflow-hidden rounded-2xl border border-line">
             <Image src={p.featuredImage.src} alt={p.featuredImage.alt} fill sizes="(min-width: 640px) 672px, 100vw" className="object-cover" priority />
