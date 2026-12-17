@@ -5,7 +5,6 @@ import PerDiemCalculator from "@/components/PerDiemCalculator";
 import RateTable from "@/components/RateTable";
 import {
   FISCAL_YEAR,
-  LEGACY_SLUGS,
   LOCATIONS,
   MIE_BREAKDOWN,
   PREVIOUS_FISCAL_YEAR,
@@ -13,10 +12,7 @@ import {
   STANDARD_LODGING,
   STANDARD_MIE,
   firstLastForMie,
-  getLegacyLocation,
   getLocation,
-  previousLocation,
-  renamedTo,
   tierForMie,
   type GsaLocation,
 } from "@/lib/gsa";
@@ -42,7 +38,7 @@ export const dynamicParams = false;
 export const revalidate = 604800; // 1 week
 
 export function generateStaticParams() {
-  return [...LOCATIONS.map((l) => l.slug), ...LEGACY_SLUGS].map((city) => ({ city }));
+  return LOCATIONS.map((l) => ({ city: l.slug }));
 }
 
 const usd = (n: number) => n.toLocaleString("en-US", { style: "currency", currency: "USD", minimumFractionDigits: n % 1 === 0 ? 0 : 2, maximumFractionDigits: 2 });
@@ -53,11 +49,6 @@ const ordinal = (n: number) => {
   return `${n}${suffix}`;
 };
 
-/** A listing GSA no longer carries under this slug for FY2027, shown with its last (FY2026) rates. */
-function legacyFor(slug: string): GsaLocation | null {
-  return getLegacyLocation(slug) ?? (renamedTo(slug) ? previousLocation(slug) : null);
-}
-
 function fit(text: string, max: number): string {
   return text.length <= max ? text : `${text.slice(0, max - 1).replace(/\s+\S*$/, "")}…`;
 }
@@ -65,16 +56,7 @@ function fit(text: string, max: number): string {
 export async function generateMetadata({ params }: { params: Promise<{ city: string }> }): Promise<Metadata> {
   const { city } = await params;
   const loc = getLocation(city);
-  if (!loc) {
-    const old = legacyFor(city);
-    if (!old) return {};
-    const to = renamedTo(city);
-    return {
-      title: { absolute: `${old.city}, ${old.state} Per Diem: FY${FISCAL_YEAR} Status | PerDiemWise` },
-      description: fit(to ? `GSA now lists ${old.city}, ${old.state} as ${to.city}. See the FY${PREVIOUS_FISCAL_YEAR} rates it replaced and the FY${FISCAL_YEAR} per diem for the same area.` : `GSA no longer lists ${old.city}, ${old.state} separately for FY${FISCAL_YEAR}, so the standard ${usd(STANDARD_LODGING)} lodging rate applies. See the last rates and what changed.`, 154),
-      alternates: { canonical: `/per-diem/${old.slug}` },
-    };
-  }
+  if (!loc) return {};
   const peak = peakOf(loc);
   const low = lowOf(loc);
   const change = yearChange(loc);
@@ -99,70 +81,10 @@ export async function generateMetadata({ params }: { params: Promise<{ city: str
   };
 }
 
-function LegacyPage({ old, slug }: { old: GsaLocation; slug: string }) {
-  const to = renamedTo(slug);
-  const peak = peakOf(old);
-  const low = lowOf(old);
-  const range = peak === low ? usd(peak) : `${usd(low)}–${usd(peak)}`;
-  return (
-    <Container className="py-12 sm:py-16">
-      <nav className="text-sm text-muted">
-        <Link href="/per-diem" className="hover:text-accent">Per diem rates</Link>
-        {" · "}
-        <Link href={`/states/${stateSlug(old.state)}`} className="hover:text-accent">{stateName(old.state)}</Link>
-      </nav>
-      <Eyebrow className="mt-4">FY{PREVIOUS_FISCAL_YEAR} listing</Eyebrow>
-      <h1 className="mt-3 font-display text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
-        {old.city}, {old.state} per diem: what changed for FY{FISCAL_YEAR}
-      </h1>
-      <div className="mt-5 max-w-2xl rounded-xl border border-line bg-paper-2/50 p-4 text-sm leading-relaxed text-ink-soft">
-        {to ? (
-          <>
-            GSA carries this area under the spelling <strong className="text-ink">{to.city}</strong> for FY{FISCAL_YEAR}. Use the{" "}
-            <Link href={`/per-diem/${to.slug}`} className="text-accent hover:underline">{to.city}, {to.state} per diem page</Link> for the current rate
-            ({usd(peakOf(to))} a night for lodging, {usd(to.mie)} for meals and incidentals). The figures below are what GSA published for FY{PREVIOUS_FISCAL_YEAR}.
-          </>
-        ) : (
-          <>
-            GSA does not list {old.city} separately for FY{FISCAL_YEAR} (1 October 2026 to 30 September 2027). Travel there is now paid at the
-            standard CONUS rate of {usd(STANDARD_LODGING)} lodging and {usd(STANDARD_MIE)} meals and incidentals, against the {range} lodging
-            and {usd(old.mie)} M&amp;IE it carried in FY{PREVIOUS_FISCAL_YEAR}. A trip dated before 1 October 2026 still uses the old figures, and the calculator below applies the right year to each night.
-          </>
-        )}
-      </div>
-
-      <div className="mt-8 grid gap-8 md:grid-cols-2">
-        <div>
-          <h2 className="mb-3 font-display text-xl font-semibold text-ink">FY{PREVIOUS_FISCAL_YEAR} rate table</h2>
-          <RateTable loc={old} />
-          <p className="mt-2 text-xs text-muted">Last published rates for {old.city}{old.county ? ` (${old.county} County)` : ""}, valid for nights up to 30 September 2026.</p>
-        </div>
-        <div>
-          <h2 className="mb-3 font-display text-xl font-semibold text-ink">Calculate a trip</h2>
-          <PerDiemCalculator initialSlug={old.slug} />
-        </div>
-      </div>
-
-      <section className="mt-12 max-w-2xl text-sm leading-relaxed text-ink-soft">
-        <p>
-          Which listing applies depends on the date of each night, not the date you claim. See the{" "}
-          <Link href="/blog/gsa-per-diem-rates-fy2027-what-changed" className="text-accent hover:underline">full list of FY{FISCAL_YEAR} changes</Link>,{" "}
-          the <Link href={`/states/${stateSlug(old.state)}`} className="text-accent hover:underline">{stateName(old.state)} rate table</Link> or the{" "}
-          <Link href="/blog/per-diem-handbook" className="text-accent hover:underline">per diem handbook</Link> for how fiscal-year changes work.
-        </p>
-      </section>
-    </Container>
-  );
-}
-
 export default async function CityPage({ params }: { params: Promise<{ city: string }> }) {
   const { city } = await params;
   const loc = getLocation(city);
-  if (!loc) {
-    const old = legacyFor(city);
-    if (!old) notFound();
-    return <LegacyPage old={old} slug={city} />;
-  }
+  if (!loc) notFound();
 
   const peak = peakOf(loc);
   const low = lowOf(loc);

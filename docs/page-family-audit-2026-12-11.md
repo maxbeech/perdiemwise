@@ -95,3 +95,11 @@ The wider zero-impression group is 82 of 297 city pages (54 seasonal, 28 flat). 
 ## 5. How to measure
 
 Re-run the Search Console query by page in 6 and 12 weeks. A good outcome is city page impressions holding above 6,700 and clicks rising from 6; hub pages ranking for "per diem" and "mileage reimbursement" terms; no new "Crawled, currently not indexed" entries for `/per-diem/*`. If the flat-rate list in 4b is still at zero impressions in March 2027, noindex it with `follow` and keep it in the sitemap-free state.
+
+## 6. Applied (17 December 2026)
+
+The owner approved the section 4 proposals on 17 December 2026.
+
+- **4a applied.** `/per-diem/oak-brook-terrace-il` 301s to `/per-diem/oakbrook-terrace-il`; `/per-diem/allentown-easton-bethlehem-pa` 301s to `/states/pennsylvania`. Rules are in `lib/redirects.ts` (single source), served via `redirects()` in `next.config.ts` with `statusCode: 301`. Both slugs removed from the sitemap and `generateStaticParams`; the legacy page component was deleted; the "What changed" guide now links to the redirect destinations. The earlier "after 90 days / once impressions fall to zero" triggers were waived by the approval. Tests: `test/redirects.test.mts`.
+- **4b held.** The 18 flat-rate noindex candidates stay indexed as the section says "do not noindex yet" and "review in March 2027". Nothing noindexed.
+- **4c held.** Review-only items (Yosemite, 14 state pages, mileage apps post) unchanged.

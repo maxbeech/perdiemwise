@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 import { CALCS } from "@/lib/calculators";
-import { LEGACY_SLUGS, LOCATIONS } from "@/lib/gsa";
+import { LOCATIONS } from "@/lib/gsa";
 import { US_STATES } from "@/lib/states";
 import { POSTS } from "@/lib/posts";
 import { SITE } from "@/lib/site";
@@ -21,8 +21,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   ];
   for (const c of CALCS) urls.push({ url: `${SITE.url}/calculators/${c.slug}`, lastModified: now, priority: 0.8 });
   for (const l of LOCATIONS) urls.push({ url: `${SITE.url}/per-diem/${l.slug}`, lastModified: now, priority: 0.6 });
-  // Pages for listings GSA no longer carries under that slug stay live and crawlable.
-  for (const slug of LEGACY_SLUGS) urls.push({ url: `${SITE.url}/per-diem/${slug}`, lastModified: now, priority: 0.3 });
+  // Retired FY2026 slugs are 301-redirected in lib/redirects.ts and never listed here.
   for (const s of US_STATES) urls.push({ url: `${SITE.url}/states/${s.slug}`, lastModified: now, priority: 0.5 });
   for (const p of POSTS) urls.push({ url: `${SITE.url}/blog/${p.slug}`, lastModified: new Date(`${p.updated ?? p.date}T00:00:00Z`), priority: p.pillar ? 0.8 : 0.6 });
   return urls;

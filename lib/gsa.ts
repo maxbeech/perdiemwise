@@ -79,14 +79,11 @@ export function getLocation(slug: string): GsaLocation | null {
   return BY_SLUG.get(slug) ?? null;
 }
 
-/** FY2026 listings that GSA no longer lists separately for FY2027 (their pages stay live, marked as such). */
+/** FY2026 listings that GSA no longer lists separately for FY2027 (data only; their old URLs 301 per lib/redirects.ts). */
 export const LEGACY_LOCATIONS: GsaLocation[] = PREVIOUS_LOCATIONS.filter(
   (l) => !BY_SLUG.has(l.slug) && !CURRENT_SLUG_FOR_LEGACY[l.slug],
 );
 const LEGACY_BY_SLUG = new Map(LEGACY_LOCATIONS.map((l) => [l.slug, l]));
-
-/** Slugs whose pages stay live although GSA no longer lists them under that slug for FY2027. */
-export const LEGACY_SLUGS: string[] = [...LEGACY_LOCATIONS.map((l) => l.slug), ...Object.keys(CURRENT_SLUG_FOR_LEGACY)];
 
 /** A location that existed in FY2026 but is gone from FY2027 (null for current or unknown slugs). */
 export function getLegacyLocation(slug: string): GsaLocation | null {

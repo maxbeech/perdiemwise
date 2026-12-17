@@ -1,7 +1,11 @@
 import type { NextConfig } from "next";
 import { withSentryConfig } from "@sentry/nextjs";
+import { PERMANENT_REDIRECTS } from "./lib/redirects";
 
 const nextConfig: NextConfig = {
+  async redirects() {
+    return PERMANENT_REDIRECTS.map((r) => ({ ...r, statusCode: 301 }));
+  },
   async headers() {
     return [
       {

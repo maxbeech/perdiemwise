@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { existsSync } from "node:fs";
 import { POSTS } from "../lib/posts.ts";
 import { HUB_ORDER, hubsFor } from "../lib/related.ts";
-import { LEGACY_LOCATIONS, LEGACY_SLUGS, LOCATIONS, PREVIOUS_LOCATIONS, getLocation, getLocationForFiscalYear, renamedTo } from "../lib/gsa.ts";
+import { LEGACY_LOCATIONS, LOCATIONS, PREVIOUS_LOCATIONS, getLocation, getLocationForFiscalYear, renamedTo } from "../lib/gsa.ts";
 import { calculateTrip } from "../lib/perdiem.ts";
 import { US_STATES } from "../lib/states.ts";
 import { CALCS } from "../lib/calculators.ts";
@@ -62,7 +62,7 @@ test("every internal link in a pillar resolves to a real page", () => {
       if (STATIC_ROUTES.has(href)) continue;
       const [, section, slug] = href.split("/");
       if (section === "blog") assert.ok(slugs.has(slug), `${p.slug} links to missing post ${href}`);
-      else if (section === "per-diem") assert.ok(getLocation(slug) || LEGACY_SLUGS.includes(slug), `${p.slug} links to missing city ${href}`);
+      else if (section === "per-diem") assert.ok(getLocation(slug), `${p.slug} links to missing city ${href}`);
       else if (section === "states") assert.ok(stateSlugs.has(slug), `${p.slug} links to missing state ${href}`);
       else if (section === "calculators") assert.ok(calcSlugs.has(slug), `${p.slug} links to missing calculator ${href}`);
       else assert.fail(`${p.slug} links to unknown route ${href}`);
@@ -88,7 +88,6 @@ test("297 FY2027 listings, 298 in FY2026, and the dropped listing is kept as a l
   assert.equal(LOCATIONS.length, 297);
   assert.equal(PREVIOUS_LOCATIONS.length, 298);
   assert.ok(LEGACY_LOCATIONS.some((l) => l.slug === "allentown-easton-bethlehem-pa"));
-  assert.ok(LEGACY_SLUGS.includes("oak-brook-terrace-il"));
   assert.equal(renamedTo("oak-brook-terrace-il")?.slug, "oakbrook-terrace-il");
 });
 

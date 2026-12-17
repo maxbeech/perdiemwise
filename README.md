@@ -13,7 +13,7 @@ Built by the MaxedLabs Product Factory (Plan 38).
   listings + the standard rate ($113 lodging, $68 M&IE), pulled from the GSA per diem API on
   11 Dec 2026. The FY2026 file (`lib/gsa-rates.json`) is kept: the engine prices each night
   at the rates of the fiscal year it falls in (FY2027 starts 1 Oct 2026). Listings GSA dropped
-  or renamed stay live as legacy pages. See `/methodology`.
+  or renamed 301 to their replacement (`lib/redirects.ts`, served by `next.config.ts`). See `/methodology`.
 - **Mileage:** 2026 IRS optional standard mileage rates, date-aware across both 2026
   periods — 72.5¢ business / 20.5¢ medical / 14¢ charitable (Jan 1–Jun 30), then
   76¢ / 23.5¢ / 14¢ from Jul 1 after a mid-year IRS adjustment. See
@@ -48,7 +48,7 @@ npm run build   # production build
 ```
 
 ## SEO footprint
-~410 static pages: a per-city per-diem page for each GSA location (`/per-diem/<city-st>`, each with its own computed data: year-on-year change, rank, a priced trip, comparable cities) plus two legacy URLs,
+~410 static pages: a per-city per-diem page for each GSA location (`/per-diem/<city-st>`, each with its own computed data: year-on-year change, rank, a priced trip, comparable cities) (the two retired FY2026 slugs 301 per `lib/redirects.ts`),
 a hub for each state (`/states/<state>`), three calculators, and the guides. Sitemap,
 robots, JSON-LD and canonical URLs included.
 

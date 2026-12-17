@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-17 — Approved redirects for the two legacy per-diem URLs
+
+### Changed
+- `/per-diem/oak-brook-terrace-il` now 301s to `/per-diem/oakbrook-terrace-il` and `/per-diem/allentown-easton-bethlehem-pa` 301s to `/states/pennsylvania`. Rules live once in `lib/redirects.ts` and are served by `next.config.ts`. Both slugs left the sitemap and static params, the legacy page component was removed, and the FY2027 changes guide now links to the destinations. New `test/redirects.test.mts`.
+- Not applied (marked hold in the audit): the 18 flat-rate noindex candidates (review March 2027) and the review-only items.
+
 ## 2026-12-15 — On-page fixes: featured images
 
 ### Fixed
