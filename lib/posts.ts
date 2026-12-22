@@ -3512,6 +3512,12 @@ const WEEK9_POSTS: Post[] = [
     category: "Academy",
     date: "2026-12-15",
     readMins: 7,
+    featuredImage: {
+      src: "/images/blog/lodging-rates-change-by-season.jpg",
+      alt: "A resort hotel exterior with a pool, representing San Diego per diem lodging caps that change by month",
+      credit: "Photo by Pavel Danilyuk on Pexels",
+      creditUrl: "https://www.pexels.com/@pavel-danilyuk",
+    },
     body: [
       { type: "p", text: "If you are booking a business trip to San Diego, the per diem figure you need is not one number. GSA sets a lodging cap for each month, and in the FY2027 schedule San Diego is at $208 a night for most of the year and $249 a night in June and July. The meals and incidental expenses (M&IE) rate is $86 a day all year. This guide gives those figures, works out what they mean for a real trip, and shows how to check the rate for your own dates." },
       { type: "callout", title: "TL;DR", text: "San Diego per diem for FY2027 (1 October 2026 to 30 September 2027) is $208 lodging a night from January to May and August to December, and $249 in June and July. M&IE is $86 a full day, so a full day is $294 in most months and $335 in June and July. Lodging is paid for each night stayed; M&IE is paid per day, with 75% on the first and last day of travel." },
