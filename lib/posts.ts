@@ -3579,6 +3579,58 @@ const WEEK9_POSTS: Post[] = [
 
 POSTS.push(...WEEK9_POSTS);
 
+// Week 10: city-rate answer grounded in the two GSA datasets shipped with the calculator.
+const WEEK10_POSTS: Post[] = [
+  {
+    slug: "albuquerque-per-diem-rates-fy2027",
+    title: "Albuquerque Per Diem Rates FY2027: Monthly Caps and Trip Example",
+    description: "Albuquerque's FY2027 GSA lodging cap is $208 in October to December and $154 from January to September, with $80 M&IE. See the month-by-month table and a worked trip.",
+    keyword: "Albuquerque per diem",
+    supportingKeywords: ["Albuquerque per diem rate", "Albuquerque GSA per diem", "Albuquerque per diem 2027", "Albuquerque lodging per diem", "Albuquerque M&IE rate", "New Mexico per diem rates", "GSA per diem rates FY2027", "per diem by month"],
+    longTailPhrases: ["what is the Albuquerque per diem rate for 2027", "Albuquerque per diem rates by month", "how much is Albuquerque lodging per diem"],
+    category: "Academy",
+    date: "2026-12-22",
+    readMins: 8,
+    featuredImage: { src: "/images/blog/per-diem-rates-by-state-fy2027.jpg", alt: "Albuquerque per diem rates and GSA FY2027 travel figures", credit: "PerDiemWise", creditUrl: "https://www.perdiemwise.com" },
+    sources: [
+      { label: "GSA FY2027 per diem rates for New Mexico", url: "https://www.gsa.gov/travel/per-diem-rates/per-diem-rates-results?action=perdiems_report&fiscal_year=2027&state=NM" },
+      { label: "GSA per diem rate highlights", url: "https://www.gsa.gov/travel/per-diem-rates/per-diem-rate-files/per-diem-rate-highlights" },
+      { label: "GSA per diem rates and lookup", url: "https://www.gsa.gov/travel/plan-book/per-diem-rates" },
+    ],
+    body: [
+      { type: "callout", title: "Albuquerque FY2027 at a glance", text: "For travel from 1 October 2026 through 30 September 2027, the GSA Albuquerque lodging cap is $208 per night in October, November and December, then $154 per night from January through September. Meals and incidentals (M&IE) are $80 per full day all year; the first and last travel day M&IE amount is $60." },
+      { type: "p", text: "The Albuquerque per diem rate is not one fixed daily number. GSA sets the lodging ceiling by month, while M&IE has its own daily rate. For a trip in Bernalillo County, use the cap for the month of each night, add the $80 M&IE allowance for each full day, and use $60 for the first and last travel days. FY2027 began on 1 October 2026 and ends on 30 September 2027. This is a practical distinction: a December overnight has a $208 lodging ceiling, but a January overnight has a $154 ceiling, even though both are part of the same fiscal year." },
+      { type: "h2", text: "Albuquerque GSA per diem by month" },
+      { type: "p", text: "The table shows lodging caps excluding taxes. M&IE is listed separately because it is a daily allowance for meals and incidental expenses, not part of the lodging ceiling. The rates below are the figures in the GSA FY2027 New Mexico schedule. The first and last day amount is 75 per cent of the $80 M&IE rate." },
+      { type: "table", caption: "GSA Albuquerque rates for FY2027", headers: ["Travel month", "Lodging cap per night", "Full-day M&IE", "First/last day M&IE"], rows: [["October to December 2026", "$208", "$80", "$60"], ["January to September 2027", "$154", "$80", "$60"]] },
+      { type: "p", text: "This means the Albuquerque figure often quoted as $208 is only the lodging ceiling for three months of the fiscal year. For the other nine months the lodging ceiling is $154. The $80 M&IE rate does not change with the lodging season. Do not add the lodging and meals figures and treat the result as a guaranteed payment: lodging is reimbursed up to the applicable limit under the travel policy, and an employer may have additional rules. Federal travellers should follow their agency's policy and the Federal Travel Regulation." },
+      { type: "h2", text: "Worked example: four nights crossing into January" },
+      { type: "p", text: "Suppose an employee travels to Albuquerque from Tuesday 29 December 2026 to Saturday 2 January 2027. The trip has four hotel nights: 29, 30 and 31 December, then 1 January. The first three nights fall in the $208 season and the last falls in the $154 season. If actual room costs are at or below the cap, the maximum lodging reimbursement across those nights is 3 × $208 + 1 × $154 = $778, before any applicable lodging taxes." },
+      { type: "p", text: "For M&IE, the first and last travel days use $60 each, and the three intervening full days use $80 each. That gives $60 + (3 × $80) + $60 = $360. The combined lodging ceiling plus M&IE allowance is therefore $1,138 for this illustration. This is a cap-based example, not a promise that the traveller will receive that exact amount: actual lodging cost, meals provided, agency rules and the company's policy can change the claim. The [per diem calculator](/calculators/per-diem-calculator) prices the dates and applies the partial-day rule." },
+      { type: "p", text: "If the traveller's hotel is below the ceiling, the lodging line should reflect the eligible actual cost under the applicable travel rules rather than automatically claiming the full cap. If the room exceeds the ceiling, the excess may need approval or may be the traveller's responsibility, depending on the agency or employer policy. Keep the itinerary, the dates of each overnight and the itemised lodging record with the voucher. A clean record makes the seasonal calculation easy to review: three December nights at one cap, one January night at another, then the separate M&IE calculation. A claim that only says 'four nights in Albuquerque' hides the month boundary that changes the maximum lodging amount." },
+      { type: "h2", text: "Why did Albuquerque's lodging cap move?" },
+      { type: "p", text: "The change is striking when compared with the previous fiscal year. In the FY2026 dataset used for trips through 30 September 2026, Albuquerque's lodging cap was $144 throughout the year. FY2027 now lists $208 for October to December and $154 for January to September. The $208 peak is $64 above the old $144 figure, a rise of about 44 per cent. That is the locality's listed reimbursement ceiling, not a claim that every Albuquerque hotel room costs 44 per cent more." },
+      { type: "p", text: "There is a useful comparison with San Francisco in the same two PerDiemWise rate files. Its FY2026 lodging cap peaked at $272, while the FY2027 peak is $325, a $53 increase. Albuquerque's peak increase is larger in dollars, despite San Francisco's much higher peak level. The two places also have different seasonal shapes: Albuquerque's $208 cap applies in October through December, while San Francisco's $325 cap applies in October through December. The schedule tells a traveller which ceiling applies to a specific night; it does not explain a particular hotel's price." },
+      { type: "table", caption: "Peak lodging caps in the two GSA fiscal-year datasets", headers: ["Destination", "FY2026 peak", "FY2027 peak", "Change"], rows: [["Albuquerque, New Mexico", "$144", "$208", "+$64 (about 44%)"], ["San Francisco, California", "$272", "$325", "+$53 (about 19%)"]] },
+      { type: "h2", text: "Check the destination and month before filing" },
+      { type: "p", text: "A traveller's work location determines the applicable locality; choosing a hotel in a nearby county does not automatically move the trip into that county's rate. GSA's schedule identifies Albuquerque with Bernalillo County. If the work is outside the listed locality, check the relevant county or city row. Destinations without a separately published rate generally use the standard CONUS rate. The [FY2027 per diem rates by state guide](/blog/per-diem-rates-by-state-fy2027) gives the wider New Mexico context, and the [seasonal per diem rates guide](/blog/seasonal-per-diem-rates-fy2027) explains why monthly lodging caps differ." },
+      { type: "p", text: "Keep the fiscal-year boundary in view as well. A September 2026 night belongs to FY2026, while an October 2026 night belongs to FY2027. A trip crossing 30 September should be calculated night by night against the applicable year's data. The [FY2027 rate changes guide](/blog/gsa-per-diem-rates-fy2027-what-changed) covers the wider update, and the [75 per cent first and last day rule](/blog/gsa-per-diem-first-and-last-day-75-percent-rule) explains the partial-day M&IE calculation." },
+      { type: "h2", text: "Common mistakes with Albuquerque per diem" },
+      { type: "ul", items: ["Using the $208 peak as the lodging cap for every month; it applies only in October, November and December.", "Treating $80 M&IE as the first or last day amount; the corresponding first/last day amount is $60.", "Applying a nightly ceiling as a flat cash entitlement; lodging reimbursement depends on actual cost and the governing policy.", "Using FY2027 figures for travel before 1 October 2026 or carrying FY2026's $144 figure into the new fiscal year.", "Assuming the city name alone settles the location; confirm that the work activity falls in the listed Albuquerque locality."] },
+      { type: "h2", text: "Frequently asked questions" },
+      { type: "faq", items: [
+        { q: "What is the Albuquerque per diem rate for FY2027?", a: "The GSA lodging cap is $208 per night in October to December 2026 and $154 per night from January to September 2027. M&IE is $80 per full day, with $60 for the first and last travel days." },
+        { q: "Why do Albuquerque per diem rates change by month?", a: "GSA's FY2027 schedule assigns different lodging ceilings to different seasons. The cap follows the month of each hotel night; the M&IE amount remains $80 throughout the year." },
+        { q: "Is the Albuquerque $208 rate the total daily allowance?", a: "No. It is the October to December lodging cap, excluding taxes. M&IE is separate at $80 per full day or $60 on the first and last travel days." },
+        { q: "Does every New Mexico destination use the Albuquerque rate?", a: "No. Use the GSA locality that matches the work activity. Other listed destinations have their own rates, and unlisted locations generally fall back to the standard CONUS rate." },
+      ] },
+      { type: "p", text: "For an exact trip total, enter the destination and dates in the [PerDiemWise calculator](/calculators/per-diem-calculator), then compare the result with your employer's written travel policy and the [official GSA rate lookup](https://www.gsa.gov/travel/plan-book/per-diem-rates)." },
+    ],
+  },
+];
+
+POSTS.push(...WEEK10_POSTS);
+
 // Hub / pillar guides (written separately, see lib/pillar-*.ts). Marked as
 // pillars so the blog index, home page and every other guide link up to them.
 POSTS.push(
