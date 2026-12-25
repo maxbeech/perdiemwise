@@ -4,6 +4,7 @@ import { useState } from "react";
 import SaveToAccountButton from "@/components/SaveToAccountButton";
 import { calculateTruckerPerDiem, TRANSPORTATION_PER_DIEM, type TransportationRegion } from "@/lib/truckers";
 import type { NewCloudTrip } from "@/lib/trips-remote";
+import { TripInputError } from "@/lib/trip-input-error";
 import { useTrackCalculation } from "@/lib/analytics-events";
 
 const usd = (n: number) => n.toLocaleString("en-US", { style: "currency", currency: "USD" });
@@ -13,6 +14,7 @@ export default function TruckDriverCalculator() {
   const [startDate, setStartDate] = useState("");
   const [endDate, setEndDate] = useState("");
   let error: string | null = null;
+  let failed: false | "input" | "fault" = false;
 
   let result: ReturnType<typeof calculateTruckerPerDiem> | null = null;
   if (startDate && endDate) {
@@ -21,10 +23,11 @@ export default function TruckDriverCalculator() {
     } catch (e) {
       result = null;
       error = e instanceof Error ? e.message : "Could not calculate this period.";
+      failed = e instanceof TripInputError ? "input" : "fault";
     }
   }
 
-  useTrackCalculation("truck_driver", result ? `${region}|${startDate}|${endDate}` : null, Boolean(error));
+  useTrackCalculation("truck_driver", result ? `${region}|${startDate}|${endDate}` : null, failed);
 
   const buildCloudTrip = (): NewCloudTrip | null => result ? {
     kind: "trucker",

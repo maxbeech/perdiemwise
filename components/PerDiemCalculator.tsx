@@ -4,7 +4,7 @@ import { useState } from "react";
 import CityCombobox from "@/components/CityCombobox";
 import SavedTrips, { type CurrentTrip } from "@/components/SavedTrips";
 import { FISCAL_YEAR_LABEL, getLocation, type GsaLocation } from "@/lib/gsa";
-import { calculateTrip, type TripResult } from "@/lib/perdiem";
+import { calculateTrip, TripInputError, type TripResult } from "@/lib/perdiem";
 import type { SavedTrip } from "@/lib/saved-trips";
 import { useTrackCalculation } from "@/lib/analytics-events";
 
@@ -25,12 +25,16 @@ export default function PerDiemCalculator({ initialSlug }: { initialSlug?: strin
 
   let result: TripResult | null = null;
   let error: string | null = null;
+  let failed: false | "input" | "fault" = false;
   if (start && end) {
     try { result = calculateTrip({ locationSlug: loc?.slug ?? null, startDate: start, endDate: end, providedMeals: meals }); }
-    catch (e) { error = e instanceof Error ? e.message : "Could not calculate this trip."; }
+    catch (e) {
+      error = e instanceof Error ? e.message : "Could not calculate this trip.";
+      failed = e instanceof TripInputError ? "input" : "fault";
+    }
   }
 
-  useTrackCalculation("per_diem", result ? `${loc?.slug}|${start}|${end}|${JSON.stringify(meals)}` : null, Boolean(error));
+  useTrackCalculation("per_diem", result ? `${loc?.slug}|${start}|${end}|${JSON.stringify(meals)}` : null, failed);
 
   const current: CurrentTrip | null = result ? {
     locationSlug: loc?.slug ?? null, locationLabel: loc ? `${loc.city}, ${loc.state}` : "Standard rate",

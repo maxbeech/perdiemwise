@@ -12,9 +12,10 @@ import {
   type GsaLocation,
   type ProvidedMeals,
 } from "./gsa";
+import { TripInputError } from "./trip-input-error";
 
-// Maximum trip length the day-by-day table renders in full; the total is always
-// correct, but very long ranges are almost always a date-entry slip.
+// Longest trip priced. Anything longer is a date-entry slip, and working through
+// centuries of days would freeze the page.
 export const MAX_TRIP_DAYS = 366;
 
 // PerDiemWise per-diem engine — computes a federal-travel per diem the way the
@@ -132,22 +133,30 @@ export interface TripInput {
   providedMeals?: ProvidedMeals;
 }
 
+export { TripInputError };
+
+// A date input reports years such as 0002 while somebody is still typing one.
+const EARLIEST_YEAR = 2000;
+
 /**
  * Compute a full per-diem trip. Throws if the dates are invalid so callers can
  * show an explicit error rather than a fabricated result.
  */
 export function calculateTrip(input: TripInput): TripResult {
   const { locationSlug, startDate, endDate } = input;
-  if (!startDate || !endDate) throw new Error("Both a start and end date are required.");
+  if (!startDate || !endDate) throw new TripInputError("Both a start and end date are required.");
   const start = parseDay(startDate);
   const end = parseDay(endDate);
   if (Number.isNaN(start.getTime()) || Number.isNaN(end.getTime()))
-    throw new Error("Enter valid travel dates.");
+    throw new TripInputError("Enter valid travel dates.");
+  if (Number(startDate.slice(0, 4)) < EARLIEST_YEAR || Number(endDate.slice(0, 4)) < EARLIEST_YEAR)
+    throw new TripInputError("Enter valid travel dates.");
   if (end.getTime() < start.getTime())
-    throw new Error("The return date cannot be before the departure date.");
+    throw new TripInputError("The return date cannot be before the departure date.");
 
   const { resolved, raw } = resolveLocation(locationSlug);
   const days = dayCount(startDate, endDate);
+  if (days > MAX_TRIP_DAYS) throw new TripInputError(`A trip can be up to ${MAX_TRIP_DAYS} days.`);
   const fullMie = resolved.mie;
   const firstLastMie = firstLastForMie(fullMie);
   const tier = tierForMie(fullMie);

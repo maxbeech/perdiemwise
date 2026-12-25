@@ -1,3 +1,5 @@
+import { TripInputError } from "./trip-input-error";
+
 // Verified transportation-industry per diem data. This is deliberately kept
 // separate from GSA employer reimbursement rates: DOT-regulated workers use
 // the IRS special transportation rate for tax substantiation.
@@ -28,10 +30,10 @@ export interface TruckerPerDiemResult {
 }
 
 function isoDate(value: string): string {
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) throw new Error("Enter dates as YYYY-MM-DD.");
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) throw new TripInputError("Enter dates as YYYY-MM-DD.");
   const parsed = new Date(`${value}T12:00:00Z`);
   if (Number.isNaN(parsed.getTime()) || parsed.toISOString().slice(0, 10) !== value) {
-    throw new Error("Enter a valid travel date.");
+    throw new TripInputError("Enter a valid travel date.");
   }
   return value;
 }
@@ -39,13 +41,13 @@ function isoDate(value: string): string {
 function inclusiveDays(start: string, end: string): number {
   const from = new Date(`${start}T12:00:00Z`).getTime();
   const to = new Date(`${end}T12:00:00Z`).getTime();
-  if (to < from) throw new Error("Return date cannot be before departure date.");
+  if (to < from) throw new TripInputError("Return date cannot be before departure date.");
   return Math.floor((to - from) / 86_400_000) + 1;
 }
 
 function assertCoveredByVerifiedPeriod(start: string, end: string): void {
   if (start < TRANSPORTATION_PER_DIEM.effectiveFrom || end > TRANSPORTATION_PER_DIEM.effectiveThrough) {
-    throw new Error(`No verified transportation-industry rate is available for the full period. This calculator covers ${TRANSPORTATION_PER_DIEM.effectiveFrom} through ${TRANSPORTATION_PER_DIEM.effectiveThrough}.`);
+    throw new TripInputError(`No verified transportation-industry rate is available for the full period. This calculator covers ${TRANSPORTATION_PER_DIEM.effectiveFrom} through ${TRANSPORTATION_PER_DIEM.effectiveThrough}.`);
   }
 }
 

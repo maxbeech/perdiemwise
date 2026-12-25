@@ -59,21 +59,22 @@ export function identifyAnonymousVisitor(): boolean {
 const SETTLE_MS = 1200;
 
 /**
- * Report a calculator that produced a result (`signature` set) or rejected its
- * inputs (`failed`). Waits for the inputs to settle so typing a mileage figure
+ * Report a calculator that produced a result (`signature` set), rejected its
+ * inputs (`failed: "input"`, analytics only) or broke (`failed: "fault"`, also
+ * sent to Sentry). Waits for the inputs to settle so typing a mileage figure
  * sends one event, and never repeats the same result.
  */
-export function useTrackCalculation(calculator: CalculatorId, signature: string | null, failed: boolean): void {
+export function useTrackCalculation(calculator: CalculatorId, signature: string | null, failed: false | "input" | "fault"): void {
   const lastSent = useRef<string | null>(null);
   useEffect(() => {
-    const key = failed ? "failed" : signature;
+    const key = failed ? `failed:${failed}` : signature;
     if (!key || lastSent.current === key) return;
     const timer = setTimeout(() => {
       lastSent.current = key;
       trackEvent(failed ? "calculation_failed" : "calculation_completed", { calculator });
-      if (failed) {
+      if (failed === "fault") {
         captureServerMessage("calculation_failed", { scope: "calculator", calculator });
-      } else {
+      } else if (!failed) {
         trackFreeUserOnce("calculation");
       }
     }, SETTLE_MS);

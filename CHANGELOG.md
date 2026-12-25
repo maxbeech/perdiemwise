@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-25 — Trip date errors (PERDIEMWISE_WEB-6)
+
+### Fixed
+- A year still being typed (0002) made the calculator work through centuries of days and could freeze the page. Years before 2000 and trips over 366 days now show a message instead.
+- Dates that need correcting are no longer reported to Sentry as `calculation_failed`. Unexpected calculator errors still are.
+- Shared browser-noise rules updated (`lib/sentry-client-noise.ts`).
+
 ## 2026-12-17 — Approved redirects for the two legacy per-diem URLs
 
 ### Changed

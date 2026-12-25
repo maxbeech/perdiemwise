@@ -1,5 +1,6 @@
+import { readFileSync } from "node:fs";
 import assert from "node:assert/strict";
-import { calculateTrip, dayCount, resolveLocation } from "../lib/perdiem.ts";
+import { calculateTrip, dayCount, resolveLocation, TripInputError } from "../lib/perdiem.ts";
 import { LOCATIONS, MIE_BREAKDOWN, STANDARD_LODGING, STANDARD_MIE, firstLastForMie, getLocation, tierForMie, mieAfterMeals, mealDeduction } from "../lib/gsa.ts";
 import { calculateMileage } from "../lib/mileage.ts";
 import { US_STATES, locationsInState } from "../lib/states.ts";
@@ -239,3 +240,21 @@ test("defuses CSV-injection formula triggers", () => {
 });
 
 console.log(`\n${passed} checks passed.`);
+
+// PERDIEMWISE_WEB-6: half-typed years and mistyped dates.
+test("a year still being typed is an input error, not centuries of days", () => {
+  for (const startDate of ["0002-12-10", "0202-12-10"]) {
+    assert.throws(() => calculateTrip({ locationSlug: null, startDate, endDate: "2027-01-10" }), TripInputError);
+  }
+});
+test("trips over a year and reversed dates are input errors", () => {
+  assert.throws(() => calculateTrip({ locationSlug: null, startDate: "2026-03-10", endDate: "2027-09-10" }), TripInputError);
+  assert.throws(() => calculateTrip({ locationSlug: null, startDate: "2026-03-12", endDate: "2026-03-10" }), TripInputError);
+});
+test("the calculator only reports a fault to Sentry, never an input error", () => {
+  const hook = readFileSync(new URL("../lib/analytics-events.ts", import.meta.url), "utf8");
+  assert.match(hook, /if \(failed === "fault"\) \{\s*captureServerMessage\("calculation_failed"/);
+  const component = readFileSync(new URL("../components/PerDiemCalculator.tsx", import.meta.url), "utf8");
+  assert.match(component, /e instanceof TripInputError \? "input" : "fault"/);
+});
+console.log(`${passed} checks passed including trip input cases.`);
